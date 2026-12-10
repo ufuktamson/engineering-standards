@@ -225,6 +225,26 @@ Facts from the NestJS 12 official scaffold (`@nestjs/schematics` 12.0.17, V-pkg)
 
 Assumption to verify in Phase 3: **A-NS1** Jest plus `@swc/jest` can load ESM-only Nest packages in a CommonJS project ([ADR-0009](../adr/0009-nestjs-12-esm-and-test-runner.md)).
 
+### Phase 3 verification (2026-12-11)
+
+Evidence: `nestjs-starter` `docs/verification.md` (local only).
+
+- **A-NS1 is false.** Without an experimental flag, Jest cannot load ESM-only Nest 12 packages. **Vitest 5.1.2** with `unplugin-swc` 2.0.0 is selected ([ADR-0009](../adr/0009-nestjs-12-esm-and-test-runner.md) Phase 3 note).
+- **Installed:** `@nestjs/*` 12.6.3, `@nestjs/swagger` 12.1.3, `@nestjs/config` 12.1.1, `@nestjs/throttler` 6.8.0, `@nestjs/terminus` 12.2.1, `@nestjs/jwt` 12.0.5, `@nestjs/bullmq` 12.0.2, `bullmq` 6.7.13, `ioredis` 6.1.1, `nestjs-pino` 5.3.2, `helmet` 9.0.0, `class-validator` 0.15.1, `class-transformer` 0.5.1, `argon2` 0.45.2, `@opentelemetry/sdk-node` 0.302.0, `@opentelemetry/auto-instrumentations-node` 0.84.1. Prisma 7.10.1 (`prisma`, `@prisma/client`, `@prisma/adapter-pg`, `@prisma/instrumentation`). TypeScript 6.0.3, ESLint 10.16.0, Knip 6.55.0, `@swc/core` 1.16.30. `npm ci` runs without `--force`, `--legacy-peer-deps` or peer warnings. `@nestjs/passport` is not used.
+- **Services:** PostgreSQL 18.7 and Redis 8.8.6 (Compose images pinned by digest). Prisma ORM 7 supports PostgreSQL up to 18; PostgreSQL 19 stays excluded.
+- **Advisories:**
+  - GHSA-7589-6fvf-x4pw (high, `effect` ≤3.22.0) comes through `@prisma/config` 7.10.1, which pins `effect` 3.20.0. It is overridden to 3.22.6 ([ADR-0008](../adr/0008-prisma-stable-releases-only.md) Phase 3 note). After the override, `npm audit --omit=dev --audit-level=high` passes.
+  - Moderate `glob`/`minimatch` advisories have no in-range fix:
+    - Runtime path: `@opentelemetry/resource-detector-gcp` → `gcp-metadata` 8.1.4 → `gaxios` 7.1.3 → `rimraf` 5.
+    - Development tools: `@nestjs/cli` 12.0.15 pins `minimatch` 11.0.9; `@swc/cli` 0.8.2.
+    - These are accepted and recorded in the starter's dependency ledger.
+  - `npm audit signatures`: 884 packages verified.
+- **Findings:**
+  - Nest 12's Express adapter wraps body-parser errors in an `HttpException` whose `cause.type` is `entity.parse.failed`.
+  - After shutdown hooks, Nest re-raises `SIGTERM`. Outside a container, the process therefore ends by signal; as PID 1 in the image, it exits with code 0.
+  - npm installs `@prisma/client`'s optional peers (`prisma`, `typescript`) even with `--omit=dev` or `--omit=peer`, so the runtime image is about 1.05 GB.
+  - The Prisma CLI must find OpenSSL and fetch its schema engine at image build time; a read-only container cannot download it later.
+
 ## Local development environment (V-local, 2026-12-10)
 
 Initial workspace inventory before Phase 1. Later verification used Node 26.15.0 and npm

@@ -23,3 +23,11 @@ The owner confirmed: stable Prisma releases only, no release candidates.
 ## Consequences
 
 The Phase 3 specification depends on this selection.
+
+## Phase 3 note (2026-12-11)
+
+- **Selected:** Prisma **7.10.1**, the newest stable release. Prisma 8.0 final has not shipped; the `prisma` `latest` dist-tag still points to `8.0.0-rc.42`. `prisma`, `@prisma/client`, `@prisma/adapter-pg` and `@prisma/instrumentation` are pinned to exactly 7.10.1 in `nestjs-starter`.
+- **Database:** PostgreSQL 18 (18.7). PostgreSQL 19 shipped on 2026-11-19, but Prisma ORM 7's supported-database list ends at 18. Renovate holds the `postgres` image below 19 and Prisma packages below 8.
+- **Client:** the ESM `prisma-client` generator with the `@prisma/adapter-pg` driver adapter. The schema is split per owning module (`prisma/schema/*.prisma`), so initialization can remove a module's models and regenerate one baseline migration.
+- **Advisory override:** `@prisma/config` 7.10.1 pins `effect` 3.20.0, which is affected by GHSA-7589-6fvf-x4pw (high). The starter overrides it to 3.22.6, the patched release on the same major line, for `@prisma/config` only. The CLI commands the starter uses and the Docker `migrate` image were verified with the override. The override is removed when a stable Prisma release depends on a fixed `effect`.
+- Evidence: `nestjs-starter/docs/verification.md` and the [compatibility baseline](../compatibility/2026-12-baseline.md#phase-3-verification-2026-12-11).
