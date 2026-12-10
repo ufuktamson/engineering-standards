@@ -6,19 +6,19 @@ Last updated: 2026-12-10
 
 ## Phase overview
 
-| Phase | Scope                                        | Status                                                                                                                            |
-| ----- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                    |
-| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7) |
-| 2     | Next.js starter                              | Not started                                                                                                                       |
-| 3     | NestJS starter                               | Not started; opens with the Prisma version selection and the test runner spike                                                    |
-| 4     | Integration and quality                      | Not started                                                                                                                       |
-| 5     | GitHub public release of the three starters  | Not started                                                                                                                       |
-| 6     | `create-tamson-app` CLI development          | Not started                                                                                                                       |
-| 7     | npm publication                              | Not started; package name availability not yet checked                                                                            |
-| 8     | Full-stack starter                           | Not started                                                                                                                       |
-| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                              |
-| 10    | Open-source launch                           | Not started                                                                                                                       |
+| Phase | Scope                                        | Status                                                                                                                              |
+| ----- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                      |
+| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7)   |
+| 2     | Next.js starter                              | **In progress**: [specification](docs/phases/phase-2-nextjs-starter.md) written; release gate G-NX1 (Next.js security release) open |
+| 3     | NestJS starter                               | Not started; opens with the Prisma version selection and the test runner spike                                                      |
+| 4     | Integration and quality                      | Not started                                                                                                                         |
+| 5     | GitHub public release of the three starters  | Not started                                                                                                                         |
+| 6     | `create-tamson-app` CLI development          | Not started                                                                                                                         |
+| 7     | npm publication                              | Not started; package name availability not yet checked                                                                              |
+| 8     | Full-stack starter                           | Not started                                                                                                                         |
+| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                                |
+| 10    | Open-source launch                           | Not started                                                                                                                         |
 
 ## Phase 0 review findings (independent review verdict: GO WITH FIXES)
 

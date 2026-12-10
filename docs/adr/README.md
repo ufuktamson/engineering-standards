@@ -31,3 +31,4 @@ exception applies. Keep following ADR-0007 for server generation and the vendore
 | [0012](0012-release-strategy.md)                                                           | Release strategy; release tooling deferred to Phase 5                        | Accepted                     |
 | [0013](0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md) | Hand-written contract types until `openapi-typescript` supports TypeScript 6 | Accepted                     |
 | [0014](0014-react-native-eslint-config-without-eslint-config-expo.md)                      | React Native ESLint configuration without `eslint-config-expo`               | Accepted                     |
+| [0015](0015-nextjs-eslint-config-without-eslint-config-next.md)                            | Next.js ESLint configuration without `eslint-config-next`                    | Proposed                     |
