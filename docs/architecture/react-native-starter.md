@@ -81,6 +81,17 @@ Feature internals (only the folders a feature needs): `index.ts` (public API), `
 | EAS Build, Submit, Update recipes                            |      |    ✓     | Documentation only until verified; EAS ownership unset                                                                                |
 | Crash and error reporting                                    |      |  Later   | `reportError` hook point; no vendor                                                                                                   |
 
+## Core integrations
+
+NetInfo feeds Query connectivity and AppState feeds focus. Queries retry transient failures
+within the configured limit and resume on reconnection. Mutations execute once. Optional auth
+cancels and removes the previous account’s queries on session change.
+
+Gesture Handler wraps the navigator. Keyboard Controller keeps form fields visible. Use Expo
+Image for cached images, a bundled font loaded with Expo Font while the splash is visible,
+and SVG with static JSX paths. Use React Error Boundary as the single recovery boundary.
+The local Home form and React Hook Form, the Yup resolver and Yup are core.
+
 ## Testing
 
 Jest with `jest-expo` and React Native Testing Library for unit and component tests; Maestro for smoke flows. Rules: [testing.md](../standards/testing.md).

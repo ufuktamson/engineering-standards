@@ -13,6 +13,18 @@ Every starter exposes the same top-level scripts:
 | `npm run build`         | Production build where meaningful (Next.js, NestJS)                                                  |
 | `npm run validate`      | All of the above that run without devices or services; the local gate before every checkpoint commit |
 
+## Shared tooling
+
+Use Knip with the starter’s framework and test plugins. Expose `npm run knip` and run it from
+`npm run validate`. Document package-specific exceptions when a framework or optional recipe
+loads a dependency indirectly. Retain the ESLint, Prettier, test, Gitleaks and Renovate gates.
+
+Husky and lint-staged are approved local conveniences for formatting and linting staged files.
+Add their local hook setup with the public contributor workflow in Phase 5. Commitlint checks
+Conventional Commit pull request titles and Semantic Release publishes tags and GitHub Releases
+in that same phase, per [ADR-0012](../adr/0012-release-strategy.md). Local validation works without
+the hooks and without release credentials.
+
 ## Workflows
 
 At most two workflows per starter. Jobs are combined inside a workflow; a separate workflow exists only when its trigger or runner cost differs.

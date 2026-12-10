@@ -6,19 +6,19 @@ Last updated: 2026-12-10
 
 ## Phase overview
 
-| Phase | Scope                                        | Status                                                                                                                                                                                         |
-| ----- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                                                                                 |
-| 1     | React Native starter                         | **Implemented, not fully verified**: Android builds, Android release signing and Maestro runs are deferred (P4, P7); ADR-0013 and ADR-0014 await owner review; independent review not yet done |
-| 2     | Next.js starter                              | Not started                                                                                                                                                                                    |
-| 3     | NestJS starter                               | Not started; opens with the Prisma version selection and the test runner spike                                                                                                                 |
-| 4     | Integration and quality                      | Not started                                                                                                                                                                                    |
-| 5     | GitHub public release of the three starters  | Not started                                                                                                                                                                                    |
-| 6     | `create-tamson-app` CLI development          | Not started                                                                                                                                                                                    |
-| 7     | npm publication                              | Not started; package name availability not yet checked                                                                                                                                         |
-| 8     | Full-stack starter                           | Not started                                                                                                                                                                                    |
-| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                                                                                           |
-| 10    | Open-source launch                           | Not started                                                                                                                                                                                    |
+| Phase | Scope                                        | Status                                                                                                                      |
+| ----- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                              |
+| 1     | React Native starter                         | **Implemented, independent review pending**: Android builds, Android release signing and Maestro runs are deferred (P4, P7) |
+| 2     | Next.js starter                              | Not started                                                                                                                 |
+| 3     | NestJS starter                               | Not started; opens with the Prisma version selection and the test runner spike                                              |
+| 4     | Integration and quality                      | Not started                                                                                                                 |
+| 5     | GitHub public release of the three starters  | Not started                                                                                                                 |
+| 6     | `create-tamson-app` CLI development          | Not started                                                                                                                 |
+| 7     | npm publication                              | Not started; package name availability not yet checked                                                                      |
+| 8     | Full-stack starter                           | Not started                                                                                                                 |
+| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                        |
+| 10    | Open-source launch                           | Not started                                                                                                                 |
 
 ## Phase 0 review findings (independent review verdict: GO WITH FIXES)
 
@@ -51,30 +51,32 @@ All findings were closed in documentation. "Runtime verification" lists what onl
 
 ## Prerequisites and open items
 
-| ID  | Item                                                                                                                                                                                                                                                                               | Needed by              | Owner                     |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ------------------------- |
-| P2  | Node.js 26 LTS, at least 26.15.0: **done** (26.15.0 via nvm; the shell default is still 24.x)                                                                                                                                                                                      | Phase 1, milestone 1.1 | Owner                     |
-| P3  | Writable npm cache: **done** (owner fixed permissions; cache verified)                                                                                                                                                                                                             | Phase 1, milestone 1.1 | Owner                     |
-| P4  | Android SDK Platform android-37 and Build-Tools 37.0.0: **deferred by the owner**; blocks 1.2 Android, 1.7 Android build and deep link, 1.8, 1.9 Android                                                                                                                           | Phase 1 verification   | Owner                     |
-| P7  | Maestro CLI: **deferred by the owner**; blocks 1.9 end-to-end runs and the 1.7 deep-link checks                                                                                                                                                                                    | Phase 1 verification   | Owner                     |
-| O5  | Review Proposed [ADR-0013](docs/adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md) (hand-written contract types) and [ADR-0014](docs/adr/0014-react-native-eslint-config-without-eslint-config-expo.md) (ESLint without `eslint-config-expo`) | Phase 1 review         | Owner decides             |
-| O1  | Prisma stable version selection ([ADR-0008](docs/adr/0008-prisma-stable-releases-only.md))                                                                                                                                                                                         | Phase 3 start          | Agent, with evidence      |
-| O2  | NestJS test runner spike ([ADR-0009](docs/adr/0009-nestjs-12-esm-and-test-runner.md))                                                                                                                                                                                              | Phase 3 start          | Agent, with evidence      |
-| O3  | Evaluate first-party `@nestjs/authentication` / `@nestjs/authorization` against the approved custom JWT module                                                                                                                                                                     | Phase 3                | Owner decides             |
-| O4  | npm name `create-tamson-app` availability                                                                                                                                                                                                                                          | Phase 7                | Agent, before publication |
+| ID  | Item                                                                                                                                                     | Needed by              | Owner                     |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | ------------------------- |
+| P2  | Node.js 26 LTS, at least 26.15.0: **done** (26.15.0 via nvm; the shell default is still 24.x)                                                            | Phase 1, milestone 1.1 | Owner                     |
+| P3  | Writable npm cache: **done** (owner fixed permissions; cache verified)                                                                                   | Phase 1, milestone 1.1 | Owner                     |
+| P4  | Android SDK Platform android-37 and Build-Tools 37.0.0: **deferred by the owner**; blocks 1.2 Android, 1.7 Android build and deep link, 1.8, 1.9 Android | Phase 1 verification   | Owner                     |
+| P7  | Maestro CLI: **deferred by the owner**; blocks 1.9 end-to-end runs and the 1.7 deep-link checks                                                          | Phase 1 verification   | Owner                     |
+| O1  | Prisma stable version selection ([ADR-0008](docs/adr/0008-prisma-stable-releases-only.md))                                                               | Phase 3 start          | Agent, with evidence      |
+| O2  | NestJS test runner spike ([ADR-0009](docs/adr/0009-nestjs-12-esm-and-test-runner.md))                                                                    | Phase 3 start          | Agent, with evidence      |
+| O3  | Evaluate first-party `@nestjs/authentication` / `@nestjs/authorization` against the approved custom JWT module                                           | Phase 3                | Owner decides             |
+| O4  | npm name `create-tamson-app` availability                                                                                                                | Phase 7                | Agent, before publication |
+
+The owner accepted [ADR-0013](docs/adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md)
+and [ADR-0014](docs/adr/0014-react-native-eslint-config-without-eslint-config-expo.md) on 2026-12-10.
 
 Local environment details: [compatibility baseline](docs/compatibility/2026-12-baseline.md#local-development-environment-v-local-2026-12-10).
 
 ## Phase 1 milestones
 
-Repository: `react-native-starter` (local only, no remote). Evidence: `react-native-starter/docs/verification.md` (starter commit `1312594`; acceptance ran at `7db1505`). PASS means the check was run on 2026-12-10 and passed; DEFERRED means it was not run and is not claimed.
+Repository: `react-native-starter` (local only, no remote). Evidence: `react-native-starter/docs/verification.md` (original verification record `1312594`, updated implementation `2b6d980` and profile check `356fe5c`). PASS means the check was run on 2026-12-10 and passed; DEFERRED means it was not run and is not claimed.
 
 | #    | Milestone                          | Status                                   | Evidence summary                                                                                                                                                                                                                                                                                   |
 | ---- | ---------------------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1.1  | Scaffold                           | PASS                                     | Expo SDK 58 bare template (A-RN3); `npm run validate` passes; `npm ci` reproducible                                                                                                                                                                                                                |
 | 1.2  | Debug builds                       | iOS PASS; Android DEFERRED (P4)          | iOS simulator debug build, install and launch without `.env` or network; Gradle not run                                                                                                                                                                                                            |
 | 1.3  | Identity and initialization safety | PASS                                     | Drift check checks 1–4; identity rule unit tests; A-RN2 finding normalized                                                                                                                                                                                                                         |
-| 1.4  | Core                               | PASS                                     | Config, errors, HTTP, query, storage, i18n, theme, UI with tests                                                                                                                                                                                                                                   |
+| 1.4  | Core                               | PASS                                     | Config, errors, HTTP, query, storage, i18n, theme and native UI integrations with tests. The core Home form runs without auth                                                                                                                                                                      |
 | 1.5  | Settings                           | PASS (unit, component, iOS render)       | Persisted language and theme; restart persistence on a device is a Maestro flow (DEFERRED, P7)                                                                                                                                                                                                     |
 | 1.6  | Auth against stub                  | PASS (Jest and Node)                     | Session manager, single-flight refresh, SecureStore storage, contract test; real client against the stub in an integration test; on-device sign-in is a Maestro flow (DEFERRED, P7)                                                                                                                |
 | 1.7  | Init and minimal profile           | PASS except Android build and deep links | Fresh-clone init to AcmeField / "Açık Saha", auth removed: validate, native identity, residue, `.starter-kit.json`, recovery and safety checks, iOS build PASS; Android build DEFERRED (P4); `acmefield://settings` on devices DEFERRED (P7; iOS shows a confirmation dialog for `simctl openurl`) |
@@ -84,3 +86,14 @@ Repository: `react-native-starter` (local only, no remote). Evidence: `react-nat
 | 1.11 | Docs, EAS recipe, review           | Docs done; independent review pending    | README, AGENTS.md, architecture, dependencies, module docs, six starter ADRs, unverified EAS recipe                                                                                                                                                                                                |
 
 Phase 1 is **not** marked complete: the Definition of Done requires every acceptance check to pass, and the Android and Maestro checks above have not run.
+
+### Core enhancements and review preparation
+
+The full and freshly initialized minimal profiles passed validation. The full validation recorded
+143 Jest and 92 script tests. The generated minimal app retained the core form and removed auth,
+and passed 71 Jest and 17 script tests. Native drift and the iOS simulator build passed. Evidence
+and dependency advisories are in the starter’s `docs/verification.md` and `docs/dependencies.md`.
+
+The implementation and evidence are ready for independent review with the owner’s deferrals
+recorded above. Phase 1 completion still depends on the Android and Maestro results and the
+independent review. The Phase 0–10 roadmap has not changed.

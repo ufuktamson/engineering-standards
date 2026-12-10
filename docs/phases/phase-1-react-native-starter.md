@@ -10,6 +10,12 @@ A GitHub template repository that a developer can clone, initialize with their o
 
 All architectural choices are settled; implementation needs no further planning. Owner-confirmed points: English default and Turkish example locale; optional `auth` ships in v1.0; one app identity per platform with no per-environment IDs; AsyncStorage for preferences, with MMKV only on demonstrated need; Jest; stable releases only ([ADR-0002](../adr/0002-approved-technology-baseline.md)).
 
+[ADR-0013](../adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md)
+allows hand-written OpenAPI types with drift tests until the generator supports TypeScript 6.
+The [React Native blueprint](../architecture/react-native-starter.md#core-integrations) lists the
+approved core additions. Fresh minimal-profile verification must prove that the local Home form
+works with auth removed and that the form packages remain installed.
+
 ## Prerequisites
 
 Reported separately; owner actions are not performed by agents.
@@ -38,7 +44,7 @@ Gradle may offer to download missing SDK packages automatically. Do not rely on 
 ### 1.1 Pinned scaffold and repository bootstrap
 
 - Create `~/starter-kit-ecosystem/react-native-starter` with `npx create-expo-app@5.0.0 --template expo-template-bare-minimum@58.0.38` (verify flag syntax, A-RN3); `git init -b main`.
-- TypeScript `~6.0.3` strict (`index.ts`, `src/app/App.tsx`, `tsconfig.json` extending `expo/tsconfig.base`); ESLint flat config (`eslint-config-expo`, `typescript-eslint` strict type-checked, `eslint-config-prettier`); Prettier; `.editorconfig`; `.nvmrc` `26`; `.npmrc` `engine-strict=true`; `engines` per [ADR-0003](../adr/0003-node-26-lts-baseline.md); `.gitignore` per [security.md](../standards/security.md#secrets).
+- TypeScript `~6.0.3` strict (`index.ts`, `src/app/App.tsx`, `tsconfig.json` extending `expo/tsconfig.base`); ESLint flat config (see [ADR-0014](../adr/0014-react-native-eslint-config-without-eslint-config-expo.md)); Prettier; `.editorconfig`; `.nvmrc` `26`; `.npmrc` `engine-strict=true`; `engines` per [ADR-0003](../adr/0003-node-26-lts-baseline.md); `.gitignore` per [security.md](../standards/security.md#secrets).
 - Install `expo-dev-client` with `npx expo install`.
 - Scripts: `start`, `ios`, `android`, `lint`, `format`, `format:check`, `typecheck`, `test`, `test:watch`, `test:coverage`, `test:e2e`, `validate`.
 - `README.md`, `AGENTS.md` and `CLAUDE.md` from the [templates](../../templates/AGENTS.md), `LICENSE`, `docs/architecture.md`, `docs/dependencies.md`, `docs/verification.md`, `docs/adr/`.

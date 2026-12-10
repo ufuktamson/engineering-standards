@@ -26,5 +26,5 @@ ADRs record decisions that are expensive to reverse or that someone will later a
 | [0010](0010-agents-md-as-primary-agent-contract.md)                                        | AGENTS.md as the primary agent contract                                      | Accepted                     |
 | [0011](0011-project-generation-and-initialization.md)                                      | Project generation via templates plus staged in-repo initialization          | Accepted                     |
 | [0012](0012-release-strategy.md)                                                           | Release strategy; release tooling deferred to Phase 5                        | Accepted                     |
-| [0013](0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md) | Hand-written contract types until `openapi-typescript` supports TypeScript 6 | Proposed                     |
-| [0014](0014-react-native-eslint-config-without-eslint-config-expo.md)                      | React Native ESLint configuration without `eslint-config-expo`               | Proposed                     |
+| [0013](0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md) | Hand-written contract types until `openapi-typescript` supports TypeScript 6 | Accepted                     |
+| [0014](0014-react-native-eslint-config-without-eslint-config-expo.md)                      | React Native ESLint configuration without `eslint-config-expo`               | Accepted                     |

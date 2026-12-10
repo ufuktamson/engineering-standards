@@ -9,6 +9,14 @@ Versions: [compatibility baseline](../compatibility/2026-12-baseline.md#nextjs-s
 - Server-first: pages are Server Components by default. A file gets `'use client'` only when it needs state, effects, browser APIs or event handlers, and client boundaries are pushed as far down the tree as possible.
 - Server-only modules import `server-only` so that accidental client imports fail at build time.
 
+## Core UI packages
+
+Use `next-themes` for light and dark preferences, `clsx` and `tailwind-merge` for the shadcn
+`cn` helper, `class-variance-authority` for component variants, and `lucide-react` for icons.
+Keep the dependencies added by the selected shadcn components and add any missing ones once.
+Import `server-only` in server-only modules. Next.js handles that marker internally, so add the
+package only if the tooling requires an explicit dependency.
+
 ## Data fetching rules
 
 | Execution context                                                          | Tool                                                                                                                                                                                                      |

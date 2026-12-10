@@ -1,6 +1,6 @@
 # ADR-0014: React Native ESLint configuration without `eslint-config-expo`
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-10
 - Scope: react-native-starter
 

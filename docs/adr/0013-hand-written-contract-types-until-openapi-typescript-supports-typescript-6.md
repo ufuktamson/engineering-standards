@@ -1,6 +1,6 @@
 # ADR-0013: Hand-written contract types until `openapi-typescript` supports TypeScript 6
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-10
 - Scope: ecosystem
 

@@ -9,6 +9,11 @@ Versions: [compatibility baseline](../compatibility/2026-12-baseline.md#nestjs-s
 - Build with the Nest CLI using SWC (subject to compatibility verification). Type-checking runs separately with `tsc --noEmit`, because SWC does not type-check.
 - Docker multi-stage image plus Docker Compose. Core Compose services: `api`, `postgres`. Optional modules add their own services (for example `redis`) in Compose profiles.
 
+Core uses `@nestjs/config` for validated environment configuration, `@nestjs/terminus` for
+health checks, `@nestjs/throttler` for rate limiting, `nestjs-pino` for logging and `helmet`
+for HTTP headers. Declare each direct dependency once in the package manifest. Reuse the
+framework integration and add a separate adapter only if application code uses it directly.
+
 ## Directory structure
 
 ```text
