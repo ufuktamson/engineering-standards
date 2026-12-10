@@ -1,0 +1,23 @@
+{
+  "name": "engineering-standards",
+  "version": "0.0.0-development",
+  "private": true,
+  "description": "Shared engineering standards, architecture blueprints and ADRs for Tamson Starter Kits.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:md": "markdownlint-cli2",
+    "check:links": "node scripts/check-links.mjs",
+    "validate": "npm run format:check && npm run lint:md && npm run check:links"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "0.24.2",
+    "prettier": "3.10.2"
+  },
+  "author": "Niyazi Ufuk Tamson"
+}

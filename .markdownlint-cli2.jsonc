@@ -1,0 +1,13 @@
+{
+  // Markdown lint for engineering-standards. Rules are relaxed only where they
+  // conflict with Prettier formatting or with reference-style documentation.
+  "config": {
+    "default": true,
+    "MD013": false, // line length: prose is not hard-wrapped
+    "MD024": { "siblings_only": true }, // repeated headings allowed in different sections
+    "MD033": false, // inline HTML comments are used in templates
+    "MD041": false, // templates start with a comment before the heading
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["node_modules/**"],
+}

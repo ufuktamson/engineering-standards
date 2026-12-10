@@ -1,0 +1,203 @@
+# Compatibility baseline: 2026-12
+
+Verified on **2026-12-10**. Every row says how it was verified. Versions drift: re-verify at the start of each phase ([ROADMAP.md](../../ROADMAP.md)), and do not copy these numbers into starters without re-checking.
+
+Legend:
+
+- **V-npm**: verified from npm registry metadata (`npm view <pkg> version|dist-tags|peerDependencies|engines`).
+- **V-pkg**: verified by unpacking the published package (`npm pack`) and reading its files.
+- **V-doc**: verified from an official release note or documentation page (URL given).
+- **V-local**: verified on the development machine.
+- **A**: assumption, not yet verified. Each one names the phase that must verify it.
+
+## Runtime
+
+| Item                 | Value                                                                                                                     | Evidence                                                                       |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Node.js Active LTS   | **26.x "Lithium"**, LTS since 2026-10-28, end of life 2029-04-30; latest **26.15.0, a security release dated 2026-12-07** | V-doc: `nodejs.org/dist/index.json`, `github.com/nodejs/Release/schedule.json` |
+| Node.js 24 "Krypton" | Maintenance LTS since 2026-10-20, end of life 2028-04-30; latest 24.24.0 (security release 2026-12-07)                    | V-doc: same sources                                                            |
+| Node.js 22 "Jod"     | Maintenance LTS, end of life 2027-04-30                                                                                   | V-doc: same sources                                                            |
+| npm                  | 11.19.0 locally                                                                                                           | V-local                                                                        |
+
+Decision: Node 26 is the baseline ([ADR-0003](../adr/0003-node-26-lts-baseline.md)).
+
+## TypeScript
+
+| Item                        | Value                                                    | Evidence                             |
+| --------------------------- | -------------------------------------------------------- | ------------------------------------ |
+| `typescript` `latest`       | 7.0.2 (published 2026-07-08)                             | V-npm                                |
+| Last 6.x                    | 6.0.3 (published 2026-04-16)                             | V-npm                                |
+| `typescript-eslint` 8.75.0  | peer `typescript >=4.8.4 <6.1.0`; no 9.x prerelease line | V-npm                                |
+| `eslint-config-next` 16.5.1 | peer `typescript >=4.8.4 <6.1.0`                         | V-npm                                |
+| `@nestjs/swagger` 12.1.3    | peer `typescript ^5.5.0 \|\| ^6.0.0`                     | V-npm                                |
+| `ts-jest` latest            | peer `typescript >=4.3 <7`                               | V-npm                                |
+| NestJS 12 official scaffold | uses `typescript ^6.0.2`                                 | V-pkg (`@nestjs/schematics` 12.0.17) |
+
+Decision: pin TypeScript 6.0.x ([ADR-0004](../adr/0004-typescript-6-0-until-ecosystem-supports-7.md)).
+
+## Shared tooling
+
+| Package                              | Latest  | Notes                                                                 | Evidence |
+| ------------------------------------ | ------- | --------------------------------------------------------------------- | -------- |
+| eslint                               | 10.16.0 | engines `^20.19.0 \|\| ^22.13.0 \|\| >=24`                            | V-npm    |
+| typescript-eslint                    | 8.75.0  | supports ESLint `^8.57 \|\| ^9 \|\| ^10`                              | V-npm    |
+| prettier                             | 3.10.2  |                                                                       | V-npm    |
+| semantic-release                     | 26.0.2  | **engines `node >=26.13`**; adopted in Phase 5                        | V-npm    |
+| @commitlint/cli, config-conventional | 21.3.0  | engines `node >=22.12.0`; adopted in Phase 5                          | V-npm    |
+| husky                                | 9.1.7   | Not adopted: no local commit hooks before Phase 5 (R-0-10)            | V-npm    |
+| lint-staged                          | 17.7.0  | Not adopted (R-0-10); engines `node >=22.22.1`                        | V-npm    |
+| renovate (CLI)                       | 45.27.0 | Not installed; used through the free GitHub app or self-hosted action | V-npm    |
+| openapi-typescript                   | 7.13.0  | Types-only generator                                                  | V-npm    |
+
+## React Native starter (Expo SDK 58)
+
+Source of truth for Expo-managed versions is `expo/bundledNativeModules.json` in `expo@58.1.2` (V-pkg). npm `latest` versions that differ from the SDK's pinned versions **must not** be used.
+
+| Package                        | Version for SDK 58 | npm `latest`                                                  | Evidence |
+| ------------------------------ | ------------------ | ------------------------------------------------------------- | -------- |
+| expo                           | 58.1.2             | 58.1.2                                                        | V-npm    |
+| react-native                   | **0.88.2**         | 0.89.0                                                        | V-pkg    |
+| react                          | **19.3.0**         | 19.3.1                                                        | V-pkg    |
+| react-native-reanimated        | 4.7.1              | 4.8.1                                                         | V-pkg    |
+| react-native-worklets          | 0.13.0             | 0.14.1                                                        | V-pkg    |
+| react-native-screens           | ~4.31.0            |                                                               | V-pkg    |
+| react-native-safe-area-context | ~5.11.1            |                                                               | V-pkg    |
+| react-native-gesture-handler   | ~3.3.0             |                                                               | V-pkg    |
+| expo-dev-client                | ~58.0.22           |                                                               | V-pkg    |
+| expo-secure-store              | ~58.0.4            |                                                               | V-pkg    |
+| expo-updates (optional)        | ~58.0.23           |                                                               | V-pkg    |
+| expo-localization              | ~58.0.5            |                                                               | V-pkg    |
+| jest-expo                      | ~58.0.16           | peer `jest ^29 \|\| ^30`, `@react-native/jest-preset ^0.88.1` | V-npm    |
+| eas-cli (optional, via npx)    | 28.2.0             |                                                               | V-npm    |
+
+Not Expo-managed (compatibility from peer ranges):
+
+| Package                              | Latest           | Peer evidence (V-npm)                                                                                            |
+| ------------------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| @react-navigation/native             | 7.5.3            | `react >=18.2.0`; 8.x is alpha only (`next` tag)                                                                 |
+| @react-navigation/native-stack       | 7.21.2           | needs `react-native-screens >=4`, `safe-area-context >=4`                                                        |
+| @react-navigation/bottom-tabs        | 7.22.1           |                                                                                                                  |
+| zustand                              | 5.1.0            | `react >=18`                                                                                                     |
+| @tanstack/react-query                | 5.108.7          | `react ^18 \|\| ^19`                                                                                             |
+| axios                                | 1.22.0           |                                                                                                                  |
+| react-hook-form                      | 7.93.0           |                                                                                                                  |
+| @hookform/resolvers                  | 7.0.13           | `yup ^1.0.0`, `react-hook-form ^7.55.0`                                                                          |
+| yup                                  | 1.7.1            |                                                                                                                  |
+| i18next / react-i18next              | 27.2.11 / 18.0.3 | react-i18next: `i18next >=27.0.1`, `typescript ^5 \|\| ^6 \|\| ^7`                                               |
+| react-native-mmkv (conditional only) | 4.3.2            | requires `react-native-nitro-modules` (0.37.2); not Expo-managed; adopted only with a demonstrated requirement   |
+| jest                                 | 30.5.2           |                                                                                                                  |
+| @testing-library/react-native        | 14.1.1           | `jest >=29`, `react >=19`, `react-native >=0.78`, `test-renderer ^1.0.0` (jest-expo ships `test-renderer` 1.3.0) |
+
+Native toolchain facts from the SDK 58 bare template (`expo-template-bare-minimum@58.0.38`, V-pkg):
+
+| Item                            | Value                                                                                                                                                                                                                    |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| New Architecture                | `newArchEnabled=true` (gradle.properties)                                                                                                                                                                                |
+| JS engine                       | Hermes (`hermesEnabled=true`, `expo.jsEngine: hermes`)                                                                                                                                                                   |
+| Android Gradle wrapper          | Gradle 9.4.1                                                                                                                                                                                                             |
+| Android Gradle Plugin           | 9.2.1, Kotlin 2.2.0 (from `@react-native/gradle-plugin` 0.88.2)                                                                                                                                                          |
+| compileSdk / targetSdk / minSdk | **37 / 36 / 24** (`react-native@0.88.2` `gradle/libs.versions.toml`; Expo SDK reference lists compileSdk 37, targetSdk 36, Android 7+). Corrected 2026-12-10: an earlier draft said compileSdk 36 (review finding R-0-3) |
+| Android build-tools / NDK       | 37.0.0 / 27.1.12297006 (`react-native@0.88.2` `gradle/libs.versions.toml`)                                                                                                                                               |
+| iOS / Xcode minimum             | iOS 16.4+, Xcode 26.4+ (Expo SDK reference)                                                                                                                                                                              |
+| iOS deployment target           | 16.4                                                                                                                                                                                                                     |
+| iOS lifecycle                   | `AppDelegate.swift` plus `SceneDelegate.swift` (scene-based)                                                                                                                                                             |
+| Template identifiers            | Android `com.helloworld`, iOS `org.name.HelloWorld`, target `HelloWorld`                                                                                                                                                 |
+| Release signing                 | Template release build type uses the **debug** signing config (must be replaced, see [Phase 1](../phases/phase-1-react-native-starter.md))                                                                               |
+| Node engines                    | expo `^22.13.0 \|\| ^24.3.0 \|\| ^26.0.0 \|\| >=27`; react-native `^22.13.0 \|\| ^24.3.0 \|\| >=26`                                                                                                                      |
+
+Official Android and iOS requirements (V-doc): the [Expo SDK reference](https://docs.expo.dev/versions/latest/) table for SDK 58 lists Android 7+, compileSdk 37, targetSdk 36, iOS 16.4+ and Xcode 26.4+; the [BuildProperties reference](https://docs.expo.dev/versions/latest/sdk/build-properties/) example uses build-tools 37.0.0.
+
+Official release note (V-doc): [Expo SDK 58 changelog](https://expo.dev/changelog/sdk-58) dated 2026-10-15: React Native 0.86 → 0.88, targets iOS 27, scene-based lifecycle, CocoaPods remains the default (SwiftPM opt-in), `InteractionManager` removed, `ImageBackground` deprecated.
+
+Assumptions to verify in Phase 1:
+
+- **A-RN1**: withdrawn 2026-12-10. MMKV is no longer the default preferences store; AsyncStorage 2.2.0 (Expo-managed) is.
+- **A-RN2**: `expo prebuild --clean` output is deterministic for a fixed lockfile, which the native drift check depends on ([ADR-0006](../adr/0006-react-native-bare-with-reproducible-native-directories.md)).
+- **A-RN3**: `npx create-expo-app@5.0.0 --template expo-template-bare-minimum@58.0.38` (both versions verified on npm 2026-12-10) scaffolds the SDK 58 bare template; the flag syntax for a versioned template package is verified at Phase 1 start.
+- **A-RN4**: JDK 17 is accepted by AGP 9.2.1 and RN 0.88 (JDK 17 is installed locally).
+- **A-RN5**: Maestro CLI (not installed locally) works with Xcode 27.2 simulators and API 36 emulators.
+- **A-RN6**: how `expo prebuild` maps app config `name` to the iOS project/target name versus the user-visible display name, and whether a separate display name needs `ios.infoPlist.CFBundleDisplayName` and an Android string resource override.
+- **A-RN7**: the app config key for committing an Apple Team ID (`ios.appleTeamId`) exists in SDK 58.
+- **A-RN8**: expo-secure-store's config plugin excludes SecureStore data from Android auto-backup, or a config plugin must add backup rules.
+- **A-RN9**: values exposed through app config `extra` are embedded in bare-workflow builds and readable through `expo-constants`.
+
+## Next.js starter
+
+| Package                            | Latest        | Notes                                                                 | Evidence |
+| ---------------------------------- | ------------- | --------------------------------------------------------------------- | -------- |
+| next                               | 16.5.1        | engines `node >=20.9.0`; peer `react ^18.2 \|\| ^19`                  | V-npm    |
+| react / react-dom                  | 19.3.1        |                                                                       | V-npm    |
+| eslint-config-next                 | 16.5.1        | peer `eslint >=9`, `typescript <6.1.0`                                | V-npm    |
+| tailwindcss / @tailwindcss/postcss | 4.3.5         |                                                                       | V-npm    |
+| shadcn (CLI)                       | 4.24.1        | Copies component source; not a runtime dependency                     | V-npm    |
+| next-intl                          | 4.17.2        | peer `next ^12 … ^16`                                                 | V-npm    |
+| vitest                             | 5.1.2         | engines `^22.12 \|\| ^24 \|\| >=26`; peer `vite ^6.4 \|\| ^7 \|\| ^8` | V-npm    |
+| vite / @vitejs/plugin-react        | 8.4.2 / 6.3.1 | plugin-react needs `vite ^8`                                          | V-npm    |
+| @testing-library/react             | 16.3.3        | peer `react ^18 \|\| ^19`, `@testing-library/dom ^10`                 | V-npm    |
+| @playwright/test                   | 1.65.2        | engines `node >=20`                                                   | V-npm    |
+
+Official notes (V-doc): [Next.js 16.5](https://nextjs.org/blog/next-16-5) (2026-12-02). A security release for the 16.5.x line is announced for 2026-12-15 ([announcement](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026)); Phase 2 must start from that patch or later.
+
+Assumptions to verify in Phase 2: **A-NX1** the request interception file is `proxy.ts` (renamed from `middleware.ts` in Next 16) and runs on the Node.js runtime; **A-NX2** `next lint` is no longer available, so ESLint runs through its own CLI; **A-NX3** `output: 'standalone'` remains the supported self-hosting mode.
+
+## NestJS starter
+
+| Package                                              | Latest                      | Notes                                                                  | Evidence     |
+| ---------------------------------------------------- | --------------------------- | ---------------------------------------------------------------------- | ------------ |
+| @nestjs/core, common, platform-express, testing      | 12.6.3                      | **ESM only** (`"type": "module"`); engines `node >=20`                 | V-npm, V-pkg |
+| @nestjs/cli                                          | 12.0.15                     | peer `@swc/cli ^0.8.0`, `@swc/core ^1.15.18`                           | V-npm        |
+| @swc/core / @swc/cli / @swc/jest                     | 1.16.30 / 0.8.2 / 0.2.39    | within the CLI's peer ranges                                           | V-npm        |
+| @nestjs/swagger                                      | 12.1.3                      | peer `typescript ^5.5 \|\| ^6`                                         | V-npm        |
+| @nestjs/config                                       | 12.1.1                      |                                                                        | V-npm        |
+| @nestjs/throttler                                    | 6.8.0                       | peer includes `@nestjs/core ^12`                                       | V-npm        |
+| @nestjs/jwt / @nestjs/passport                       | 12.0.5 / 12.0.2             |                                                                        | V-npm        |
+| @nestjs/terminus                                     | 12.2.1                      |                                                                        | V-npm        |
+| @nestjs/bullmq / bullmq                              | 12.0.2 / 6.7.13             | peer `bullmq ^3 … ^6`                                                  | V-npm        |
+| nestjs-pino / pino / pino-http                       | 5.3.2 / 10.4.0 / 11.0.0     | peer `pino ^10`, `pino-http ^11`, `@nestjs/* ^12.0.2`                  | V-npm        |
+| helmet                                               | 9.0.0                       |                                                                        | V-npm        |
+| class-validator / class-transformer                  | 0.15.1 / 0.5.1              |                                                                        | V-npm        |
+| argon2                                               | 0.45.2                      |                                                                        | V-npm        |
+| supertest                                            | 7.3.2                       |                                                                        | V-npm        |
+| @opentelemetry/sdk-node / auto-instrumentations-node | 0.302.0 / 0.84.1            |                                                                        | V-npm        |
+| prisma (CLI)                                         | 7.10.1 (stable, 2026-10-15) | `latest` dist-tag points to **8.0.0-rc.42** (2026-12-08)               | V-npm        |
+| @prisma/client / @prisma/adapter-pg                  | 7.10.1                      | `@prisma/client` `latest` is 7.10.1, **inconsistent with the CLI tag** | V-npm        |
+
+Official notes (V-doc): the [Prisma release status page](https://www.prisma.io/docs/orm/release-status) states that 8.0 final has not shipped and that npm `latest` currently installs a release candidate; Prisma 7 receives maintenance after 8.0 final. Decision: [ADR-0008](../adr/0008-prisma-stable-releases-only.md).
+
+Facts from the NestJS 12 official scaffold (`@nestjs/schematics` 12.0.17, V-pkg):
+
+- Default TypeScript template is CommonJS, loads ESM Nest packages through Node's `require(esm)`, and runs Jest 30 with `ts-jest` under `node --experimental-vm-modules`.
+- The ESM template switches the test runner to Vitest.
+- The scaffold uses oxlint, not ESLint, and offers an optional link to a hosted telemetry service. Neither is adopted: ESLint is approved, and no mandatory third-party service is allowed.
+- First-party `@nestjs/authentication` and `@nestjs/authorization` packages exist (1.0.0, first published 2026-09-29). They are newer than the approved custom JWT design; evaluated in Phase 3 without changing the approved decision silently.
+
+Assumption to verify in Phase 3: **A-NS1** Jest plus `@swc/jest` can load ESM-only Nest packages in a CommonJS project ([ADR-0009](../adr/0009-nestjs-12-esm-and-test-runner.md)).
+
+## Local development environment (V-local, 2026-12-10)
+
+Reported per prerequisite. "Owner action" means agents do not change it (no global installs, no home-directory permission changes).
+
+| Prerequisite               | Required                                             | Found                                                                                                                   | Status                                                                                                                                                                                           |
+| -------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Node.js**                | 26.x LTS, at least 26.15.0 (latest security release) | 24.21.0 (also behind the 24.24.0 security release)                                                                      | **Missing: owner action**                                                                                                                                                                        |
+| **npm cache**              | Writable `~/.npm`                                    | `EACCES` when renaming into `~/.npm/_cacache` (some entries likely owned by another user, for example after `sudo npm`) | **Broken: owner action** (fix ownership of `~/.npm`). Agents work around it per command with `npm_config_cache=<disposable dir>`, which slows installs but changes nothing in the home directory |
+| npm                        | 11.x                                                 | 11.19.0                                                                                                                 | OK                                                                                                                                                                                               |
+| **Android SDK Platform**   | android-37 (compileSdk 37)                           | platforms 34, 35, 36                                                                                                    | **Missing: owner action** (Android Studio SDK Manager)                                                                                                                                           |
+| **Android build-tools**    | 37.0.0                                               | 35.0.0, 36.0.0, 36.1.0                                                                                                  | **Missing: owner action**                                                                                                                                                                        |
+| **Android NDK**            | 27.1.12297006                                        | 27.0.12077973, 27.1.12297006                                                                                            | OK                                                                                                                                                                                               |
+| Android command-line tools | Optional (`sdkmanager`)                              | Not installed                                                                                                           | Optional; SDK Manager in Android Studio suffices                                                                                                                                                 |
+| Android emulator           | API 36 or newer image                                | AVDs `Medium_Phone_API_36.1`, `Pixel_6`; system images 36.1, 37.1                                                       | OK                                                                                                                                                                                               |
+| JDK                        | 17 (A-RN4)                                           | OpenJDK 17.0.17                                                                                                         | OK pending A-RN4                                                                                                                                                                                 |
+| Xcode                      | 26.4+                                                | 27.2 (27B52)                                                                                                            | OK                                                                                                                                                                                               |
+| iOS simulator runtime      | 16.4+                                                | iOS 26.3, 26.4, 27.0                                                                                                    | OK                                                                                                                                                                                               |
+| CocoaPods                  | Current                                              | 1.16.2 on system Ruby 2.6.10                                                                                            | OK; system Ruby is old, revisit if a Gemfile is needed                                                                                                                                           |
+| **Maestro CLI**            | Current stable                                       | Not installed                                                                                                           | **Missing: owner action**, needed by Phase 1 milestone 1.9                                                                                                                                       |
+| Watchman                   | Recommended                                          | Not installed                                                                                                           | Optional                                                                                                                                                                                         |
+| Docker / Compose           | For Phases 2–3                                       | 29.8.2 / v5.5.1                                                                                                         | OK                                                                                                                                                                                               |
+| Git                        | 2.x                                                  | 2.48.1                                                                                                                  | OK                                                                                                                                                                                               |
+
+## Advisories in this repository's toolchain
+
+| Advisory                                                                                                                                                       | Chain                                                                                                                                                | Fix available in range?                                                                                                                                                                                                                   | Reachability                                                                                                                                                                                      | Residual risk                                                                                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| [GHSA-238p-pmpm-9mq7](https://github.com/advisories/GHSA-238p-pmpm-9mq7) (KaTeX prototype pollution can bypass trust restrictions; low; affects 0.11.0–0.18.1) | `markdownlint-cli2@0.24.2` → `markdownlint@0.42.2` → `micromark-extension-math@3.1.0` (pinned exactly by markdownlint) → `katex@0.16.47` (`^0.16.0`) | No. Patched KaTeX (0.18.2+, latest 0.19.1) is outside `micromark-extension-math`'s `^0.16.0` range, and all three packages are at their latest versions. `npm audit fix --force` would downgrade `markdownlint-cli2` to 0.16.0 (rejected) | markdownlint imports only the `math` syntax extension. The module that imports KaTeX is loaded but its rendering function (`mathHtml`) is never called. Inputs are this repository's own Markdown | Low and dev-only: `npm audit --omit=dev` reports 0 vulnerabilities. No `overrides` forced. Re-check when Renovate updates markdownlint |
