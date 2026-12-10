@@ -27,6 +27,19 @@ The [blueprint](../architecture/nextjs-starter.md) and [ADR-0002](../adr/0002-ap
 
 Development and the local quality gates proceed on `next@16.5.1`. **No build of this starter may be published, deployed or released until `next` and `@next/eslint-plugin-next` are upgraded to the patched 16.5.x release and the full validation is repeated.** After 2026-12-15, read the published advisories, upgrade, and record the result in PROGRESS.md and the compatibility baseline. This gate is in addition to Phase 5's release criteria.
 
+### Implementation status (2026-12-10)
+
+Implemented in the local repository `nextjs-starter` (no remote). Milestones 2.1–2.10 meet their
+acceptance checks; evidence is in the starter's `docs/verification.md`. Open items:
+
+- **G-NX1 is open:** the starter runs on `next@16.5.1`; nothing may be published or deployed until
+  the patched release is adopted and the full validation is repeated.
+- **ADR-0015 is Proposed** and awaits the owner's decision; the starter follows it.
+- **2.11:** actionlint and the Renovate validator pass and every CI job command ran locally; the
+  workflow has not run on GitHub, and the independent review has not taken place.
+- **Deviation:** the refresh Route Handler is `/api/auth/refresh` instead of `/auth/refresh`, so
+  that locale routing does not apply to it (starter ADR-0003). Behavior is as specified.
+
 ## Core and optional ownership
 
 Removable modules follow [ADR-0005](../adr/0005-feature-oriented-architecture-and-module-boundaries.md). Every package listed has an integration that exercises it; none is installed "for later".

@@ -167,6 +167,31 @@ baseline for Phase 2.
 
 Assumptions to verify in Phase 2: **A-NX1** the request interception file is `proxy.ts` (renamed from `middleware.ts` in Next 16) and runs on the Node.js runtime; **A-NX2** `next lint` is no longer available, so ESLint runs through its own CLI; **A-NX3** `output: 'standalone'` remains the supported self-hosting mode.
 
+### Phase 2 verification (2026-12-10)
+
+Evidence: `nextjs-starter` `docs/verification.md` (commit `8988f3f`, local only).
+
+- **A-NX1 verified.** `src/proxy.ts` builds into `.next/server/functions-config-manifest.json` as
+  `/_middleware` with `runtime: "nodejs"`; `middleware-manifest.json` lists no Edge middleware.
+  The starter's CI checks this after every build.
+- **A-NX2 verified.** `next` 16.5.1 has no `lint` command (`next lint` is parsed as a project
+  directory). The starter runs `next typegen && eslint .`, composed without `eslint-config-next`
+  ([ADR-0015](../adr/0015-nextjs-eslint-config-without-eslint-config-next.md), Proposed).
+- **A-NX3 verified.** `output: 'standalone'` builds and runs locally and in a Docker image.
+  Finding: with `HOSTNAME=127.0.0.1` the 16.5.1 standalone server turns locale rewrites into
+  absolute URLs and answers `307` in a loop; unset or `0.0.0.0` works, so the image sets
+  `HOSTNAME=0.0.0.0`.
+- Installed and verified together (`npm ci`, 502 packages, no peer warnings, `npm audit` 0):
+  next-themes 0.4.6, radix-ui 1.8.4, lucide-react 1.89.0, tailwind-merge 3.7.3, server-only 0.0.1,
+  react-hook-form 7.93.0, @hookform/resolvers 7.0.13, yup 1.7.1, @tanstack/react-query 5.108.7,
+  zustand 5.1.0, axios 1.22.0, @opentelemetry/api 1.10.0, @opentelemetry/sdk-node and
+  @opentelemetry/exporter-trace-otlp-http 0.302.0, eslint 10.16.0, typescript-eslint 8.75.0,
+  @next/eslint-plugin-next 16.5.1, eslint-plugin-react-hooks 7.1.1, knip 6.55.0, jsdom 31.1.0,
+  @axe-core/playwright 4.14.1 (MPL-2.0, test-only, not distributed).
+- **G-NX1 re-checked at the end of the implementation:** `npm view next dist-tags.latest` is
+  16.5.1 (registry document modified 2026-12-09T23:58Z). The security release has not shipped;
+  the gate stays open.
+
 ## NestJS starter
 
 | Package                                              | Latest                      | Notes                                                                  | Evidence     |

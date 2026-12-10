@@ -6,19 +6,19 @@ Last updated: 2026-12-10
 
 ## Phase overview
 
-| Phase | Scope                                        | Status                                                                                                                              |
-| ----- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                      |
-| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7)   |
-| 2     | Next.js starter                              | **In progress**: [specification](docs/phases/phase-2-nextjs-starter.md) written; release gate G-NX1 (Next.js security release) open |
-| 3     | NestJS starter                               | Not started; opens with the Prisma version selection and the test runner spike                                                      |
-| 4     | Integration and quality                      | Not started                                                                                                                         |
-| 5     | GitHub public release of the three starters  | Not started                                                                                                                         |
-| 6     | `create-tamson-app` CLI development          | Not started                                                                                                                         |
-| 7     | npm publication                              | Not started; package name availability not yet checked                                                                              |
-| 8     | Full-stack starter                           | Not started                                                                                                                         |
-| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                                |
-| 10    | Open-source launch                           | Not started                                                                                                                         |
+| Phase | Scope                                        | Status                                                                                                                            |
+| ----- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                    |
+| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7) |
+| 2     | Next.js starter                              | **Implemented, awaiting independent review**: release gate G-NX1 (Next.js security release) open; ADR-0015 Proposed               |
+| 3     | NestJS starter                               | Not started; opens with the Prisma version selection and the test runner spike                                                    |
+| 4     | Integration and quality                      | Not started                                                                                                                       |
+| 5     | GitHub public release of the three starters  | Not started                                                                                                                       |
+| 6     | `create-tamson-app` CLI development          | Not started                                                                                                                       |
+| 7     | npm publication                              | Not started; package name availability not yet checked                                                                            |
+| 8     | Full-stack starter                           | Not started                                                                                                                       |
+| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                              |
+| 10    | Open-source launch                           | Not started                                                                                                                       |
 
 ## Phase 0 review findings (independent review verdict: GO WITH FIXES)
 
@@ -102,6 +102,27 @@ the public theme exports, and the compatibility and advisory records. Full valid
 The offline layout is verified at code level. Device visuals, Android and signing, Maestro,
 and hosted CI remain open release gates.
 
-Phase 2 remains unstarted. It inherits ADR-0013. At kickoff, re-check the
-[patched Next.js release and ESLint peer conflict](docs/compatibility/2026-12-baseline.md#nextjs-starter)
-before scaffolding.
+## Phase 2 milestones
+
+Repository: `nextjs-starter` (local only, no remote), [specification](docs/phases/phase-2-nextjs-starter.md).
+Evidence: `nextjs-starter/docs/verification.md` (`8988f3f`). PASS means the check was run on
+2026-12-10 and passed.
+
+| #    | Milestone                        | Status                                          | Evidence summary                                                                                                                                                                           |
+| ---- | -------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2.1  | Bootstrap and toolchain          | PASS                                            | `npm ci` without peer warnings or forced flags; ESLint 10 CLI without `eslint-config-next` (ADR-0015, Proposed); Knip, Prettier, `.env.example`, `SECURITY.md`                             |
+| 2.2  | Core shell                       | PASS                                            | Layouts, loading, error and not-found states; typed environment; startup validation exits on bad configuration; logger with redaction; translation parity                                  |
+| 2.3  | Locale routing                   | PASS                                            | `/`, `/tr`, switching, `lang`, `Accept-Language` in Playwright                                                                                                                             |
+| 2.4  | Security headers                 | PASS                                            | A-NX1 verified; per-response CSP nonce, no `unsafe-eval` in production; cross-origin `POST` answers `403`                                                                                  |
+| 2.5  | Forms and Server Actions         | PASS                                            | Client and server validation with one schema; server-rejected submissions                                                                                                                  |
+| 2.6  | Optional auth                    | PASS                                            | Codec, integration against the stub over HTTP, and Playwright journeys including refresh, concurrent tabs, account isolation and cross-origin action replay                                |
+| 2.7  | Query, state, uploads, telemetry | PASS                                            | Behavioral tests; upload origin, size and type limits; span exported to a local OTLP receiver                                                                                              |
+| 2.8  | Initialization and profiles      | PASS                                            | Fresh minimal init ("Açık Portal", English only, no modules): validate, build, Playwright 18 passed, Docker healthy                                                                        |
+| 2.9  | Tests                            | PASS                                            | Full profile: 177 Vitest tests, coverage 95.77% statements, 90.63% branches; 46 script tests; Playwright 54 passed with axe on every page                                                  |
+| 2.10 | Docker and self-hosting          | PASS                                            | Non-root image, healthy, `/api/health` 200 with security headers; A-NX3 verified with the loopback `HOSTNAME` finding                                                                      |
+| 2.11 | CI, Renovate, docs, review       | PASS locally; not run on GitHub; review pending | actionlint and `renovate-config-validator --strict` pass; Gitleaks, audits and signatures pass; README, AGENTS.md, architecture, dependencies, deployment, module docs, seven starter ADRs |
+
+Playwright ran locally against the installed Google Chrome; Playwright's Chromium, Firefox and
+WebKit were not run. Phase 2 is **not** marked complete: the independent review has not taken place,
+and G-NX1 blocks any release until the patched Next.js release is adopted and the full validation is
+repeated.
