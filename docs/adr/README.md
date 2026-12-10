@@ -12,17 +12,19 @@ ADRs record decisions that are expensive to reverse or that someone will later a
 
 ## Index
 
-| ADR                                                                    | Title                                                                | Status                       |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------- |
-| [0001](0001-polyrepo-and-standards-as-reference.md)                    | Polyrepo with self-contained starters; standards as reference only   | Accepted                     |
-| [0002](0002-approved-technology-baseline.md)                           | Approved technology baseline (including owner confirmations)         | Accepted                     |
-| [0003](0003-node-26-lts-baseline.md)                                   | Node.js 26 LTS as the runtime baseline                               | Accepted                     |
-| [0004](0004-typescript-6-0-until-ecosystem-supports-7.md)              | TypeScript 6.0.x until the toolchain supports 7.x                    | Accepted                     |
-| [0005](0005-feature-oriented-architecture-and-module-boundaries.md)    | Feature-oriented architecture, core and optional modules, profiles   | Accepted                     |
-| [0006](0006-react-native-bare-with-reproducible-native-directories.md) | React Native bare workflow with reproducible native directories      | Accepted                     |
-| [0007](0007-openapi-contract-flow.md)                                  | OpenAPI contract flow: server-generated document, types-only clients | Accepted                     |
-| [0008](0008-prisma-stable-releases-only.md)                            | Prisma stable releases only                                          | Accepted; version at Phase 3 |
-| [0009](0009-nestjs-12-esm-and-test-runner.md)                          | NestJS 12 ESM and the test runner                                    | Accepted; runner at Phase 3  |
-| [0010](0010-agents-md-as-primary-agent-contract.md)                    | AGENTS.md as the primary agent contract                              | Accepted                     |
-| [0011](0011-project-generation-and-initialization.md)                  | Project generation via templates plus staged in-repo initialization  | Accepted                     |
-| [0012](0012-release-strategy.md)                                       | Release strategy; release tooling deferred to Phase 5                | Accepted                     |
+| ADR                                                                                        | Title                                                                        | Status                       |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ---------------------------- |
+| [0001](0001-polyrepo-and-standards-as-reference.md)                                        | Polyrepo with self-contained starters; standards as reference only           | Accepted                     |
+| [0002](0002-approved-technology-baseline.md)                                               | Approved technology baseline (including owner confirmations)                 | Accepted                     |
+| [0003](0003-node-26-lts-baseline.md)                                                       | Node.js 26 LTS as the runtime baseline                                       | Accepted                     |
+| [0004](0004-typescript-6-0-until-ecosystem-supports-7.md)                                  | TypeScript 6.0.x until the toolchain supports 7.x                            | Accepted                     |
+| [0005](0005-feature-oriented-architecture-and-module-boundaries.md)                        | Feature-oriented architecture, core and optional modules, profiles           | Accepted                     |
+| [0006](0006-react-native-bare-with-reproducible-native-directories.md)                     | React Native bare workflow with reproducible native directories              | Accepted                     |
+| [0007](0007-openapi-contract-flow.md)                                                      | OpenAPI contract flow: server-generated document, types-only clients         | Accepted                     |
+| [0008](0008-prisma-stable-releases-only.md)                                                | Prisma stable releases only                                                  | Accepted; version at Phase 3 |
+| [0009](0009-nestjs-12-esm-and-test-runner.md)                                              | NestJS 12 ESM and the test runner                                            | Accepted; runner at Phase 3  |
+| [0010](0010-agents-md-as-primary-agent-contract.md)                                        | AGENTS.md as the primary agent contract                                      | Accepted                     |
+| [0011](0011-project-generation-and-initialization.md)                                      | Project generation via templates plus staged in-repo initialization          | Accepted                     |
+| [0012](0012-release-strategy.md)                                                           | Release strategy; release tooling deferred to Phase 5                        | Accepted                     |
+| [0013](0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md) | Hand-written contract types until `openapi-typescript` supports TypeScript 6 | Proposed                     |
+| [0014](0014-react-native-eslint-config-without-eslint-config-expo.md)                      | React Native ESLint configuration without `eslint-config-expo`               | Proposed                     |
