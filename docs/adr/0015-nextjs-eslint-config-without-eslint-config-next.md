@@ -1,6 +1,6 @@
 # ADR-0015: Next.js ESLint configuration without `eslint-config-next`
 
-- Status: Proposed
+- Status: Accepted (owner approval, 2026-12-11)
 - Date: 2026-12-10
 - Scope: nextjs-starter
 
@@ -31,9 +31,8 @@ The owner's Phase 2 instruction is to resolve the conflict the way
 - `eslint-config-prettier`.
 - Repository rules for layer boundaries and environment access.
 
-Accessibility checks that `eslint-plugin-jsx-a11y` would provide statically run at runtime: axe
-(`@axe-core/playwright`) in the Playwright suite on every example page. The starter records the
-decision in its own ADR.
+The Playwright suite uses axe (`@axe-core/playwright`) on every rendered example page. The
+starter records the decision and its static coverage limits in its own ADR.
 
 ## Alternatives considered
 
@@ -43,7 +42,9 @@ decision in its own ADR.
 
 ## Consequences
 
-`eslint-plugin-react` rules (JSX keys and similar), import-order rules and static JSX
-accessibility rules are not active. TypeScript, React Hooks and Next.js rules cover most
-correctness cases, and axe covers rendered accessibility. Revisit when the three plugins support
-ESLint 10: switch to `eslint-config-next` and supersede this ADR.
+The wrapper's static React (including JSX keys), import (ordering and resolution), and JSX
+accessibility checks are absent. The direct plugin preserves the Next.js recommended and Core
+Web Vitals rules. React Hooks, strict TypeScript, the production build and the project boundary
+rule cover their respective correctness and import checks. Axe checks rendered accessibility.
+The independent review reproduced the peer conflict with a strict npm dry run and found 22 active
+Next.js rules. Revisit the wrapper after its dependency tree supports ESLint 10.

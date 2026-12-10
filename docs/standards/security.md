@@ -54,11 +54,11 @@ No authentication framework is added to the client starters. Each has one small 
 
 ## Web
 
-- Tokens never reach browser JavaScript. The Next.js server keeps them in an encrypted, `httpOnly`, `Secure`, `SameSite=Lax` session cookie and attaches the access token when calling the API.
-- **Cookie mutation happens only where Next.js allows it:** Route Handlers and Server Actions (and the request interception file, if verified in Phase 2, A-NX1). Server Components can read cookies but cannot set them, so they never refresh tokens. A Server Component that finds an expired session redirects to a refresh Route Handler (for example `/auth/refresh?returnTo=<path>`), which rotates the tokens, sets the cookie and redirects back. `returnTo` must be a same-origin relative path to prevent open redirects.
-- Concurrent browser requests can race on the same refresh token. The API's grace window answers the loser with `REFRESH_TOKEN_SUPERSEDED`; the Route Handler then redirects back once (bounded by a marker parameter) so the browser retries with the cookie the winner set.
+- Tokens never reach browser JavaScript. Next.js stores them in an encrypted, `HttpOnly`, `Secure`, `SameSite=Lax` cookie scoped to the active browser session generation. Sign-in and sign-out own the active selector. A refresh response cannot select a generation or delete a newer credential.
+- **Cookie mutation happens only in Route Handlers and Server Actions.** A Server Component redirects an expired session to `/api/auth/refresh?returnTo=<path>`. The refresh handler may rotate the credential and return to a validated same-origin relative path. Validate the final normalized path.
+- Next.js supports one Node.js process with auth enabled. A losing refresh gets `REFRESH_TOKEN_SUPERSEDED` during the API grace period. The page flow takes one fresh browser request for the current cookie, without rotating the old credential again. The session endpoint reports a retryable conflict. A stale terminal response may retire only the exact credential it used. The API still applies its normal reuse and token-family revocation rules.
 - Security headers in core: Content-Security-Policy (nonce-based scripts), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `frame-ancestors 'none'` (through CSP), `Permissions-Policy` with unused features disabled.
-- Server Actions and state-changing Route Handlers verify origin (Server Actions do by default; Route Handlers must check explicitly).
+- Server Actions and state-changing Route Handlers verify origin (Server Actions do by default; Route Handlers compare the complete configured public origin explicitly).
 - Every Server Action input is validated on the server with the same Yup schema as the form.
 - `NEXT_PUBLIC_*` values are public; never put secrets in them.
 

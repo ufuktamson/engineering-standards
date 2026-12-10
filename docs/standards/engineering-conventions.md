@@ -17,9 +17,10 @@ Applies to all starters and to projects generated from them. Rules that tooling 
 
 ESLint uses flat config with the `typescript-eslint` `strictTypeChecked` and `stylisticTypeChecked`
 presets. React Native uses the custom configuration approved in
-[ADR-0014](../adr/0014-react-native-eslint-config-without-eslint-config-expo.md). Phase 2 checks
-`eslint-config-next` and its transitive peer requirements against the approved ESLint and
-TypeScript versions. Prettier owns formatting, with overlapping ESLint rules disabled by
+[ADR-0014](../adr/0014-react-native-eslint-config-without-eslint-config-expo.md). Next.js uses
+the direct Next.js and React Hooks plugins under
+[ADR-0015](../adr/0015-nextjs-eslint-config-without-eslint-config-next.md).
+Prettier owns formatting, with overlapping ESLint rules disabled by
 `eslint-config-prettier`.
 
 Prettier settings (identical in every repository): defaults plus `"singleQuote": true`.

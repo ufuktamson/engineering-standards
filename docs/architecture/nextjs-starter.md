@@ -2,10 +2,9 @@
 
 Versions: [compatibility baseline](../compatibility/2026-12-baseline.md#nextjs-starter). A detailed Phase 2 specification is written at the start of Phase 2.
 
-Use TypeScript 6.0.x and the shared flat ESLint conventions. Re-check the
-[recorded `eslint-config-next` peer conflict](../compatibility/2026-12-baseline.md#nextjs-starter)
-at kickoff. If it persists, resolve the Next.js lint configuration for ESLint 10 before
-scaffolding.
+Use TypeScript 6.0.x and the shared flat ESLint conventions. The accepted
+[ADR-0015](../adr/0015-nextjs-eslint-config-without-eslint-config-next.md) records the
+ESLint 10 peer conflict and the direct Next.js plugin configuration.
 [ADR-0013](../adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md)
 applies to this client. Vendor the OpenAPI contract, hand-write its client types and test for
 drift until a stable compatible generator is verified and the ADR is superseded.
@@ -75,21 +74,21 @@ React Hook Form plus Yup on the client for instant feedback. The same Yup schema
 
 ## Core versus optional matrix
 
-| Capability                                                                                                                                                                                  | Core | Optional | Notes                                              |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--: | :------: | -------------------------------------------------- |
-| App Router layout, error, not-found, loading states                                                                                                                                         |  ✓   |          |                                                    |
-| Typed env config (server and public, Yup-validated)                                                                                                                                         |  ✓   |          |                                                    |
-| Tailwind CSS 4, shadcn/ui primitives                                                                                                                                                        |  ✓   |          | Only the components actually used are added        |
-| next-intl locale routing and messages                                                                                                                                                       |  ✓   |          | English default, Turkish example                   |
-| Server fetch wrapper                                                                                                                                                                        |  ✓   |          |                                                    |
-| Forms (RHF, Yup) and a Server Action example                                                                                                                                                |  ✓   |          |                                                    |
-| Security headers (CSP, HSTS, frame-ancestors)                                                                                                                                               |  ✓   |          | [security.md](../standards/security.md#web)        |
-| Health endpoint (`/api/health`)                                                                                                                                                             |  ✓   |          | For container orchestration                        |
-| Dockerfile (standalone output)                                                                                                                                                              |  ✓   |          |                                                    |
-| `auth` (server-side session in an encrypted httpOnly cookie against the NestJS auth API; refresh only in Route Handlers or Server Actions, see [security.md](../standards/security.md#web)) |      |    ✓     |                                                    |
-| TanStack Query provider                                                                                                                                                                     |      |    ✓     | Added with the first feature that justifies it     |
-| Zustand                                                                                                                                                                                     |      |    ✓     | Per-feature, when justified                        |
-| OpenTelemetry                                                                                                                                                                               |      |    ✓     | Uses Next.js instrumentation hook; exporter by env |
+| Capability                                                                                                                                                                                                    | Core | Optional | Notes                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--: | :------: | -------------------------------------------------- |
+| App Router layout, error, not-found, loading states                                                                                                                                                           |  ✓   |          |                                                    |
+| Typed env config (server and public, Yup-validated)                                                                                                                                                           |  ✓   |          |                                                    |
+| Tailwind CSS 4, shadcn/ui primitives                                                                                                                                                                          |  ✓   |          | Only the components actually used are added        |
+| next-intl locale routing and messages                                                                                                                                                                         |  ✓   |          | English default, Turkish example                   |
+| Server fetch wrapper                                                                                                                                                                                          |  ✓   |          |                                                    |
+| Forms (RHF, Yup) and a Server Action example                                                                                                                                                                  |  ✓   |          |                                                    |
+| Security headers (CSP, HSTS, frame-ancestors)                                                                                                                                                                 |  ✓   |          | [security.md](../standards/security.md#web)        |
+| Health endpoint (`/api/health`)                                                                                                                                                                               |  ✓   |          | For container orchestration                        |
+| Dockerfile (standalone output)                                                                                                                                                                                |  ✓   |          |                                                    |
+| `auth` (encrypted HttpOnly credentials scoped to a browser session generation against the NestJS auth API; refresh only in Route Handlers or Server Actions, see [security.md](../standards/security.md#web)) |      |    ✓     |                                                    |
+| TanStack Query provider                                                                                                                                                                                       |      |    ✓     | Added with the first feature that justifies it     |
+| Zustand                                                                                                                                                                                                       |      |    ✓     | Per-feature, when justified                        |
+| OpenTelemetry                                                                                                                                                                                                 |      |    ✓     | Uses Next.js instrumentation hook; exporter by env |
 
 ## Testing
 

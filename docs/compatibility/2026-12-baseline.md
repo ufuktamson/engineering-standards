@@ -156,7 +156,7 @@ Full lockfile evidence and risk discussion are recorded in `react-native-starter
 | @testing-library/react             | 16.3.3        | peer `react ^18 \|\| ^19`, `@testing-library/dom ^10`                 | V-npm    |
 | @playwright/test                   | 1.65.2        | engines `node >=20`                                                   | V-npm    |
 
-Official notes (V-doc): [Next.js 16.5](https://nextjs.org/blog/next-16-5) (2026-12-02). A security release for the 16.5.x line is announced for 2026-12-15 ([announcement](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026)); Phase 2 must start from that patch or later.
+Official notes (V-doc): [Next.js 16.5](https://nextjs.org/blog/next-16-5) (2026-12-02). A security release for the 16.5.x line is announced for 2026-12-15 ([announcement](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026)); G-NX1 permits local development on 16.5.1 and blocks publication and deployment until the patched version passes verification.
 
 Final review (2026-12-10, V-npm): `eslint-config-next@16.5.1` accepts ESLint 10 at its own peer
 boundary, but depends on `eslint-plugin-react@^7.37.0` and `eslint-plugin-import@^2.32.0`.
@@ -176,7 +176,7 @@ Evidence: `nextjs-starter` `docs/verification.md` (commit `8988f3f`, local only)
   The starter's CI checks this after every build.
 - **A-NX2 verified.** `next` 16.5.1 has no `lint` command (`next lint` is parsed as a project
   directory). The starter runs `next typegen && eslint .`, composed without `eslint-config-next`
-  ([ADR-0015](../adr/0015-nextjs-eslint-config-without-eslint-config-next.md), Proposed).
+  ([ADR-0015](../adr/0015-nextjs-eslint-config-without-eslint-config-next.md), accepted 2026-12-11).
 - **A-NX3 verified.** `output: 'standalone'` builds and runs locally and in a Docker image.
   Finding: with `HOSTNAME=127.0.0.1` the 16.5.1 standalone server turns locale rewrites into
   absolute URLs and answers `307` in a loop; unset or `0.0.0.0` works, so the image sets

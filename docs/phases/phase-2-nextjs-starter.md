@@ -11,7 +11,7 @@ A GitHub template repository for a self-hosted Next.js App Router application. A
 The [blueprint](../architecture/nextjs-starter.md) and [ADR-0002](../adr/0002-approved-technology-baseline.md) settle the architecture. Owner-confirmed points: English default and Turkish example locale; Yup, not Zod; Vitest, React Testing Library and Playwright; self-hosted Node.js and Docker with no Vercel dependency; stable releases only.
 
 - [ADR-0013](../adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md) applies: the OpenAPI contract is vendored, client types are hand-written, and a test detects drift.
-- [ADR-0015](../adr/0015-nextjs-eslint-config-without-eslint-config-next.md) (Proposed) resolves the ESLint 10 peer conflict the same way [ADR-0014](../adr/0014-react-native-eslint-config-without-eslint-config-expo.md) did.
+- [ADR-0015](../adr/0015-nextjs-eslint-config-without-eslint-config-next.md) (Accepted) resolves the ESLint 10 peer conflict the same way [ADR-0014](../adr/0014-react-native-eslint-config-without-eslint-config-expo.md) did.
 
 ## Kickoff verification (2026-12-10)
 
@@ -27,18 +27,12 @@ The [blueprint](../architecture/nextjs-starter.md) and [ADR-0002](../adr/0002-ap
 
 Development and the local quality gates proceed on `next@16.5.1`. **No build of this starter may be published, deployed or released until `next` and `@next/eslint-plugin-next` are upgraded to the patched 16.5.x release and the full validation is repeated.** After 2026-12-15, read the published advisories, upgrade, and record the result in PROGRESS.md and the compatibility baseline. This gate is in addition to Phase 5's release criteria.
 
-### Implementation status (2026-12-10)
+### Implementation status
 
-Implemented in the local repository `nextjs-starter` (no remote). Milestones 2.1–2.10 meet their
-acceptance checks; evidence is in the starter's `docs/verification.md`. Open items:
-
-- **G-NX1 is open:** the starter runs on `next@16.5.1`; nothing may be published or deployed until
-  the patched release is adopted and the full validation is repeated.
-- **ADR-0015 is Proposed** and awaits the owner's decision; the starter follows it.
-- **2.11:** actionlint and the Renovate validator pass and every CI job command ran locally; the
-  workflow has not run on GitHub, and the independent review has not taken place.
-- **Deviation:** the refresh Route Handler is `/api/auth/refresh` instead of `/auth/refresh`, so
-  that locale routing does not apply to it (starter ADR-0003). Behavior is as specified.
+The checkpoint at `8988f3f` and the results of the independent review are recorded in
+[PROGRESS.md](../../PROGRESS.md#phase-2-milestones). The starter's `docs/verification.md` records
+local build, test and remediation evidence. ADR-0015 was accepted on December 11, 2026.
+G-NX1 remains open. Hosted CI verification is tracked separately in the release criteria.
 
 ## Core and optional ownership
 
@@ -100,7 +94,16 @@ Feedback form: React Hook Form and Yup on the client, then the same schema re-va
 
 ### 2.6 Optional authentication
 
-`features/auth` against the [reference auth API](../standards/api-contracts.md#reference-auth-api): the session is an AES-256-GCM encrypted `__Host-` cookie (`httpOnly`, `Secure`, `SameSite=Lax`) holding the token pair. Sign-in and sign-out are Server Actions. Server Components never refresh: an expired access token redirects to `/auth/refresh?returnTo=…`. That Route Handler rotates the tokens, sets the cookie and redirects to a validated same-origin path. Refresh is single-flight per refresh token within the process, with a short result memo. `REFRESH_TOKEN_SUPERSEDED` re-reads the cookie once and otherwise redirects back once (marker parameter). Signing in as a different account revokes the previous family. Authenticated fetches use `cache: 'no-store'`. The query cache is keyed by an opaque account scope. The auth stub, vendored contract, hand-written types and drift test are included.
+`features/auth` uses the [reference auth API](../standards/api-contracts.md#reference-auth-api).
+Sign-in and sign-out own the browser's active session generation. The token pair stays in a
+generation-specific AES-256-GCM encrypted `__Host-` cookie (`HttpOnly`, `Secure`, `SameSite=Lax`).
+Server Components never refresh. The `/api/auth/refresh` handler rotates credentials and
+redirects to a validated same-origin path. Only the winner can write the rotated credential.
+A superseded request takes one fresh browser snapshot without repeating the rotation. A
+terminal failure retires only the presented credential. Supported auth deployments use one
+Node.js process, with no shared session store. Authenticated fetches use `cache: 'no-store'`
+and the query cache is scoped to the account. The auth stub, vendored contract, hand-written
+types and drift test are included.
 
 **Acceptance:**
 

@@ -10,7 +10,7 @@ Last updated: 2026-12-10
 | ----- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                    |
 | 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7) |
-| 2     | Next.js starter                              | **Implemented, awaiting independent review**: release gate G-NX1 (Next.js security release) open; ADR-0015 Proposed               |
+| 2     | Next.js starter                              | **Independent review remediated locally**. ADR-0015 accepted. Release gate G-NX1 open.                                            |
 | 3     | NestJS starter                               | Not started; opens with the Prisma version selection and the test runner spike                                                    |
 | 4     | Integration and quality                      | Not started                                                                                                                       |
 | 5     | GitHub public release of the three starters  | Not started                                                                                                                       |
@@ -105,24 +105,39 @@ and hosted CI remain open release gates.
 ## Phase 2 milestones
 
 Repository: `nextjs-starter` (local only, no remote), [specification](docs/phases/phase-2-nextjs-starter.md).
-Evidence: `nextjs-starter/docs/verification.md` (`8988f3f`). PASS means the check was run on
-2026-12-10 and passed.
+The table records the original 2026-12-10 results at `8988f3f`. Current evidence is in
+`nextjs-starter/docs/verification.md`.
 
-| #    | Milestone                        | Status                                          | Evidence summary                                                                                                                                                                           |
-| ---- | -------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2.1  | Bootstrap and toolchain          | PASS                                            | `npm ci` without peer warnings or forced flags; ESLint 10 CLI without `eslint-config-next` (ADR-0015, Proposed); Knip, Prettier, `.env.example`, `SECURITY.md`                             |
-| 2.2  | Core shell                       | PASS                                            | Layouts, loading, error and not-found states; typed environment; startup validation exits on bad configuration; logger with redaction; translation parity                                  |
-| 2.3  | Locale routing                   | PASS                                            | `/`, `/tr`, switching, `lang`, `Accept-Language` in Playwright                                                                                                                             |
-| 2.4  | Security headers                 | PASS                                            | A-NX1 verified; per-response CSP nonce, no `unsafe-eval` in production; cross-origin `POST` answers `403`                                                                                  |
-| 2.5  | Forms and Server Actions         | PASS                                            | Client and server validation with one schema; server-rejected submissions                                                                                                                  |
-| 2.6  | Optional auth                    | PASS                                            | Codec, integration against the stub over HTTP, and Playwright journeys including refresh, concurrent tabs, account isolation and cross-origin action replay                                |
-| 2.7  | Query, state, uploads, telemetry | PASS                                            | Behavioral tests; upload origin, size and type limits; span exported to a local OTLP receiver                                                                                              |
-| 2.8  | Initialization and profiles      | PASS                                            | Fresh minimal init ("Açık Portal", English only, no modules): validate, build, Playwright 18 passed, Docker healthy                                                                        |
-| 2.9  | Tests                            | PASS                                            | Full profile: 177 Vitest tests, coverage 95.77% statements, 90.63% branches; 46 script tests; Playwright 54 passed with axe on every page                                                  |
-| 2.10 | Docker and self-hosting          | PASS                                            | Non-root image, healthy, `/api/health` 200 with security headers; A-NX3 verified with the loopback `HOSTNAME` finding                                                                      |
-| 2.11 | CI, Renovate, docs, review       | PASS locally; not run on GitHub; review pending | actionlint and `renovate-config-validator --strict` pass; Gitleaks, audits and signatures pass; README, AGENTS.md, architecture, dependencies, deployment, module docs, seven starter ADRs |
+| #    | Milestone                        | Status                             | Evidence summary                                                                                                                                                                           |
+| ---- | -------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2.1  | Bootstrap and toolchain          | PASS                               | `npm ci` without peer warnings or forced flags; ESLint 10 CLI without `eslint-config-next` (ADR-0015); Knip, Prettier, `.env.example`, `SECURITY.md`                                       |
+| 2.2  | Core shell                       | PASS                               | Layouts, loading, error and not-found states; typed environment; startup validation exits on bad configuration; logger with redaction; translation parity                                  |
+| 2.3  | Locale routing                   | PASS                               | `/`, `/tr`, switching, `lang`, `Accept-Language` in Playwright                                                                                                                             |
+| 2.4  | Security headers                 | PASS                               | A-NX1 verified; per-response CSP nonce, no `unsafe-eval` in production; cross-origin `POST` answers `403`                                                                                  |
+| 2.5  | Forms and Server Actions         | PASS                               | Client and server validation with one schema; server-rejected submissions                                                                                                                  |
+| 2.6  | Optional auth                    | PASS                               | Codec, integration against the stub over HTTP, and Playwright journeys including refresh, concurrent tabs, account isolation and cross-origin action replay                                |
+| 2.7  | Query, state, uploads, telemetry | PASS                               | Behavioral tests; upload origin, size and type limits; span exported to a local OTLP receiver                                                                                              |
+| 2.8  | Initialization and profiles      | PASS                               | Fresh minimal init ("Açık Portal", English only, no modules): validate, build, Playwright 18 passed, Docker healthy                                                                        |
+| 2.9  | Tests                            | PASS                               | Full profile: 177 Vitest tests, coverage 95.77% statements, 90.63% branches; 46 script tests; Playwright 54 passed with axe on every page                                                  |
+| 2.10 | Docker and self-hosting          | PASS                               | Non-root image, healthy, `/api/health` 200 with security headers; A-NX3 verified with the loopback `HOSTNAME` finding                                                                      |
+| 2.11 | CI, Renovate, docs, review       | PASS locally; hosted CI unverified | actionlint and `renovate-config-validator --strict` pass; Gitleaks, audits and signatures pass; README, AGENTS.md, architecture, dependencies, deployment, module docs, seven starter ADRs |
 
-Playwright ran locally against the installed Google Chrome; Playwright's Chromium, Firefox and
-WebKit were not run. Phase 2 is **not** marked complete: the independent review has not taken place,
-and G-NX1 blocks any release until the patched Next.js release is adopted and the full validation is
-repeated.
+### Phase 2 independent review remediation (2026-12-11)
+
+The review of `8988f3f` and standards `b999900` returned **NO-GO** with two HIGH, three
+MEDIUM and three LOW findings. The remediation verifies both HIGH findings for the supported
+single-process auth deployment. Browser tests deliver the old refresh response last after
+sign-out and after an account switch. HTTP integration tests verify independent coordinators
+cannot erase a winner's cookie. Replica-wide single-flight remains unsupported. The shared API
+rotation, grace and reuse rules are unchanged.
+
+The remaining findings cover the normalized redirect, bounded multipart input, full trusted
+Origin, canonical session key encoding, feature import enforcement and dated dependency
+maintenance exceptions. ADR-0015 is accepted. Full and fresh minimal verification are recorded in
+`nextjs-starter/docs/verification.md`. Playwright uses installed Chrome in the desktop and mobile
+projects. Hosted CI verification and integration with the real NestJS API remain for later
+phases.
+
+**Phase 3 readiness:** remediation evidence supports closing Phase 2 for the documented scope.
+Phase 3 has not started. **Public release:** G-NX1 remains open until the December 15 Next.js
+patch is adopted and the full verification repeated. The Phase 0–10 roadmap is unchanged.
