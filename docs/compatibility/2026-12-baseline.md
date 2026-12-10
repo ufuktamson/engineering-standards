@@ -37,17 +37,17 @@ Decision: pin TypeScript 6.0.x ([ADR-0004](../adr/0004-typescript-6-0-until-ecos
 
 ## Shared tooling
 
-| Package                              | Latest  | Notes                                                                 | Evidence |
-| ------------------------------------ | ------- | --------------------------------------------------------------------- | -------- |
-| eslint                               | 10.16.0 | engines `^20.19.0 \|\| ^22.13.0 \|\| >=24`                            | V-npm    |
-| typescript-eslint                    | 8.75.0  | supports ESLint `^8.57 \|\| ^9 \|\| ^10`                              | V-npm    |
-| prettier                             | 3.10.2  |                                                                       | V-npm    |
-| semantic-release                     | 26.0.2  | **engines `node >=26.13`**; adopted in Phase 5                        | V-npm    |
-| @commitlint/cli, config-conventional | 21.3.0  | engines `node >=22.12.0`; adopted in Phase 5                          | V-npm    |
-| husky                                | 9.1.7   | Not adopted: no local commit hooks before Phase 5 (R-0-10)            | V-npm    |
-| lint-staged                          | 17.7.0  | Not adopted (R-0-10); engines `node >=22.22.1`                        | V-npm    |
-| renovate (CLI)                       | 45.27.0 | Not installed; used through the free GitHub app or self-hosted action | V-npm    |
-| openapi-typescript                   | 7.13.0  | Types-only generator                                                  | V-npm    |
+| Package                              | Latest  | Notes                                                                                               | Evidence |
+| ------------------------------------ | ------- | --------------------------------------------------------------------------------------------------- | -------- |
+| eslint                               | 10.16.0 | engines `^20.19.0 \|\| ^22.13.0 \|\| >=24`                                                          | V-npm    |
+| typescript-eslint                    | 8.75.0  | supports ESLint `^8.57 \|\| ^9 \|\| ^10`                                                            | V-npm    |
+| prettier                             | 3.10.2  |                                                                                                     | V-npm    |
+| semantic-release                     | 26.0.2  | **engines `node >=26.13`**; adopted in Phase 5                                                      | V-npm    |
+| @commitlint/cli, config-conventional | 21.3.0  | engines `node >=22.12.0`; adopted in Phase 5                                                        | V-npm    |
+| husky                                | 9.1.7   | Not adopted: no local commit hooks before Phase 5 (R-0-10)                                          | V-npm    |
+| lint-staged                          | 17.7.0  | Not adopted (R-0-10); engines `node >=22.22.1`                                                      | V-npm    |
+| renovate (CLI)                       | 45.27.0 | Not installed; used through the free GitHub app or self-hosted action                               | V-npm    |
+| openapi-typescript                   | 7.13.0  | TypeScript peer `^5.x`. Both clients follow ADR-0013 until a compatible stable release is verified. | V-npm    |
 
 ## React Native starter (Expo SDK 58)
 
@@ -121,7 +121,25 @@ Assumptions verified or still open after Phase 1 implementation (2026-12-10; evi
 - **A-RN8**: **verified in configuration.** The `expo-secure-store` config plugin sets `android:fullBackupContent` and `android:dataExtractionRules` to library resources that exclude the `SecureStore` shared preferences from backup. The merged release manifest is not yet inspected (P4).
 - **A-RN9**: not exercised: the starter puts only the optional EAS project ID in `extra`.
 
-React Native starter advisories (`npm audit`, 2026-12-10): `npm audit --omit=dev --audit-level=high` passes (0 high, 0 critical). 22 moderate entries come from five advisories in `glob` and `minimatch`: [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) and [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) (`minimatch`), [GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4), [GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c) and [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) (`glob`). Chains: `expo@58.1.2` → `@expo/fingerprint@0.22.0` → `minimatch@10.2.6` (the 3 production entries) and Jest's `test-exclude@7.0.2` → `glob@10.5.0` → `minimatch@9.0.9` (dev). No fix within the dependents' ranges (`npm audit fix` proposes downgrading `expo` to 52). Reachability: Node-side build and test tooling matching the project's own file patterns; none of it is bundled into the app. No `overrides`. Re-check on every Renovate run and Expo SDK upgrade.
+### React Native advisory snapshots
+
+The initial implementation audit on 2026-12-10 reported **22 moderate entries**, including **3**
+with dev dependencies omitted. It covered the five advisories in `glob` and `minimatch`.
+That snapshot predates the addition of `react-native-svg`.
+
+At final review on 2026-12-10, `npm audit --json` on the current lockfile reports **25 moderate
+entries**, including **6** with dev dependencies omitted. There are zero high or critical entries.
+These are affected package entries. The report contains eight distinct advisories, five in the
+production dependency graph.
+
+| Chain in the current lockfile                                                                    | Advisory group                                                                                                                                                                                                                                                         | Reachability                                                                                               |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `react-native-svg@15.16.0 → css-select@5.2.2 → css-what@6.2.2`                                   | [GHSA-4x64-245j-54h4](https://github.com/advisories/GHSA-4x64-245j-54h4), [GHSA-2xp8-p559-r942](https://github.com/advisories/GHSA-2xp8-p559-r942), [GHSA-9j36-46c5-8qff](https://github.com/advisories/GHSA-9j36-46c5-8qff)                                           | Runtime dependency graph. The starter renders a static JSX path and accepts no external SVG/XML/CSS input. |
+| `expo@58.1.2 → @expo/fingerprint@0.22.0 → minimatch@10.2.6`                                      | [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249), [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4)                                                                                                                     | Counted in the production graph. Fingerprinting runs in Node-side tooling.                                 |
+| Jest runner and coverage tooling, including `test-exclude@7.0.2 → glob@10.5.0 → minimatch@9.0.9` | [GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4), [GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c), [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g), and the two `minimatch` advisories above | Node-side tests, coverage and file discovery.                                                              |
+
+Track supported upstream fixes. Keep SDK-compatible pins and avoid forced overrides or downgrades.
+Full lockfile evidence and risk discussion are recorded in `react-native-starter/docs/dependencies.md`.
 
 ## Next.js starter
 
@@ -139,6 +157,13 @@ React Native starter advisories (`npm audit`, 2026-12-10): `npm audit --omit=dev
 | @playwright/test                   | 1.65.2        | engines `node >=20`                                                   | V-npm    |
 
 Official notes (V-doc): [Next.js 16.5](https://nextjs.org/blog/next-16-5) (2026-12-02). A security release for the 16.5.x line is announced for 2026-12-15 ([announcement](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026)); Phase 2 must start from that patch or later.
+
+Final review (2026-12-10, V-npm): `eslint-config-next@16.5.1` accepts ESLint 10 at its own peer
+boundary, but depends on `eslint-plugin-react@^7.37.0` and `eslint-plugin-import@^2.32.0`.
+Published releases in those ranges stop at ESLint 9 peers. Re-check at Phase 2 kickoff and resolve
+the Next.js lint configuration if the conflict persists. ADR-0014 is specific to React Native.
+`openapi-typescript@7.13.0` still requires TypeScript 5, so ADR-0013 remains the client contract
+baseline for Phase 2.
 
 Assumptions to verify in Phase 2: **A-NX1** the request interception file is `proxy.ts` (renamed from `middleware.ts` in Next 16) and runs on the Node.js runtime; **A-NX2** `next lint` is no longer available, so ESLint runs through its own CLI; **A-NX3** `output: 'standalone'` remains the supported self-hosting mode.
 
@@ -177,7 +202,9 @@ Assumption to verify in Phase 3: **A-NS1** Jest plus `@swc/jest` can load ESM-on
 
 ## Local development environment (V-local, 2026-12-10)
 
-Reported per prerequisite. "Owner action" means agents do not change it (no global installs, no home-directory permission changes).
+Initial workspace inventory before Phase 1. Later verification used Node 26.15.0 and npm
+11.21.3 with a writable npm cache. The original Node and cache observations below are historical.
+Android platform and build-tools installation and Maestro verification remain owner-deferred.
 
 | Prerequisite               | Required                                             | Found                                                                                                                   | Status                                                                                                                                                                                           |
 | -------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

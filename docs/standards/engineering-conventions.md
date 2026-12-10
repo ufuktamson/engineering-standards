@@ -15,7 +15,12 @@ Applies to all starters and to projects generated from them. Rules that tooling 
 | No enums; use `as const` objects and union types. NestJS DTO decorators that require enums for Swagger are the exception                                                                                               | Review                                          |
 | Prefer named exports. Default exports only where a framework requires them (Next.js pages and layouts, Expo entry)                                                                                                     | `import/no-default-export` is not added; review |
 
-ESLint uses the flat config with `typescript-eslint` `strictTypeChecked` and `stylisticTypeChecked` presets as the baseline, plus the framework's official config (`eslint-config-expo`, `eslint-config-next`). Prettier owns formatting; ESLint formatting rules are off (`eslint-config-prettier`).
+ESLint uses flat config with the `typescript-eslint` `strictTypeChecked` and `stylisticTypeChecked`
+presets. React Native uses the custom configuration approved in
+[ADR-0014](../adr/0014-react-native-eslint-config-without-eslint-config-expo.md). Phase 2 checks
+`eslint-config-next` and its transitive peer requirements against the approved ESLint and
+TypeScript versions. Prettier owns formatting, with overlapping ESLint rules disabled by
+`eslint-config-prettier`.
 
 Prettier settings (identical in every repository): defaults plus `"singleQuote": true`.
 

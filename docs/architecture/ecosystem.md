@@ -20,14 +20,18 @@ react-native-starter    nextjs-starter    nestjs-starter      (independent GitHu
 
 All three starters follow the same model ([ADR-0005](../adr/0005-feature-oriented-architecture-and-module-boundaries.md)):
 
-| Concept                  | React Native           | Next.js                                              | NestJS                      |
-| ------------------------ | ---------------------- | ---------------------------------------------------- | --------------------------- |
-| Composition root         | `src/app/`             | `src/app/` (App Router layouts and thin route files) | `src/app.module.ts`         |
-| Vertical slices          | `src/features/<name>/` | `src/features/<name>/`                               | `src/modules/<name>/`       |
-| Infrastructure           | `src/core/`            | `src/core/`                                          | `src/core/`                 |
-| Optional module manifest | `starter.modules.json` | `starter.modules.json`                               | `starter.modules.json`      |
-| Validation library       | Yup                    | Yup                                                  | class-validator             |
-| Contract types           | `openapi-typescript`   | `openapi-typescript`                                 | `@nestjs/swagger` generates |
+| Concept                  | React Native                  | Next.js                                              | NestJS                      |
+| ------------------------ | ----------------------------- | ---------------------------------------------------- | --------------------------- |
+| Composition root         | `src/app/`                    | `src/app/` (App Router layouts and thin route files) | `src/app.module.ts`         |
+| Vertical slices          | `src/features/<name>/`        | `src/features/<name>/`                               | `src/modules/<name>/`       |
+| Infrastructure           | `src/core/`                   | `src/core/`                                          | `src/core/`                 |
+| Optional module manifest | `starter.modules.json`        | `starter.modules.json`                               | `starter.modules.json`      |
+| Validation library       | Yup                           | Yup                                                  | class-validator             |
+| Contract types           | Hand-written with drift tests | Hand-written with drift tests                        | `@nestjs/swagger` generates |
+
+Clients vendor the OpenAPI document. [ADR-0013](../adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md)
+governs client types until a stable generator supports the TypeScript baseline. The NestJS schema
+generation and contract flow still follow [ADR-0007](../adr/0007-openapi-contract-flow.md).
 
 ## Cross-cutting capabilities
 

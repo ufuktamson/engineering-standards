@@ -2,6 +2,15 @@
 
 Versions: [compatibility baseline](../compatibility/2026-12-baseline.md#nextjs-starter). A detailed Phase 2 specification is written at the start of Phase 2.
 
+Use TypeScript 6.0.x and the shared flat ESLint conventions. Re-check the
+[recorded `eslint-config-next` peer conflict](../compatibility/2026-12-baseline.md#nextjs-starter)
+at kickoff. If it persists, resolve the Next.js lint configuration for ESLint 10 before
+scaffolding.
+[ADR-0013](../adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md)
+applies to this client. Vendor the OpenAPI contract, hand-write its client types and test for
+drift until a stable compatible generator is verified and the ADR is superseded.
+[ADR-0014](../adr/0014-react-native-eslint-config-without-eslint-config-expo.md) is scoped to React Native.
+
 ## Platform decisions
 
 - Next.js 16.5 App Router, React 19, Node.js runtime by default (no Edge runtime unless a route has a documented reason).
@@ -41,7 +50,7 @@ nextjs-starter/
 │   │   ├── i18n/                  # next-intl routing, request config, messages loader
 │   │   ├── ui/                    # shadcn/ui components (components.json points here)
 │   │   ├── errors/                # error types, error.tsx helpers
-│   │   └── api/                   # generated OpenAPI types (do not edit)
+│   │   └── api/                   # OpenAPI client types and contract drift tests
 │   ├── features/<name>/
 │   │   ├── components/            # Server Components by default
 │   │   ├── client/                # 'use client' components and hooks

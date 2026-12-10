@@ -6,19 +6,19 @@ Last updated: 2026-12-10
 
 ## Phase overview
 
-| Phase | Scope                                        | Status                                                                                                                      |
-| ----- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                              |
-| 1     | React Native starter                         | **Implemented, independent review pending**: Android builds, Android release signing and Maestro runs are deferred (P4, P7) |
-| 2     | Next.js starter                              | Not started                                                                                                                 |
-| 3     | NestJS starter                               | Not started; opens with the Prisma version selection and the test runner spike                                              |
-| 4     | Integration and quality                      | Not started                                                                                                                 |
-| 5     | GitHub public release of the three starters  | Not started                                                                                                                 |
-| 6     | `create-tamson-app` CLI development          | Not started                                                                                                                 |
-| 7     | npm publication                              | Not started; package name availability not yet checked                                                                      |
-| 8     | Full-stack starter                           | Not started                                                                                                                 |
-| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                        |
-| 10    | Open-source launch                           | Not started                                                                                                                 |
+| Phase | Scope                                        | Status                                                                                                                            |
+| ----- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                    |
+| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7) |
+| 2     | Next.js starter                              | Not started                                                                                                                       |
+| 3     | NestJS starter                               | Not started; opens with the Prisma version selection and the test runner spike                                                    |
+| 4     | Integration and quality                      | Not started                                                                                                                       |
+| 5     | GitHub public release of the three starters  | Not started                                                                                                                       |
+| 6     | `create-tamson-app` CLI development          | Not started                                                                                                                       |
+| 7     | npm publication                              | Not started; package name availability not yet checked                                                                            |
+| 8     | Full-stack starter                           | Not started                                                                                                                       |
+| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                              |
+| 10    | Open-source launch                           | Not started                                                                                                                       |
 
 ## Phase 0 review findings (independent review verdict: GO WITH FIXES)
 
@@ -83,7 +83,7 @@ Repository: `react-native-starter` (local only, no remote). Evidence: `react-nat
 | 1.8  | Android signing                    | Implemented; verification DEFERRED (P4)  | Config plugin and unit tests pass; `npm run verify:release-signing` written, not run                                                                                                                                                                                                               |
 | 1.9  | Tests and Maestro                  | Coverage PASS; Maestro DEFERRED (P7)     | Jest coverage above thresholds; four flows written, not run                                                                                                                                                                                                                                        |
 | 1.10 | CI and Renovate                    | PASS locally; not run on GitHub          | actionlint 1.7.12 and `renovate-config-validator` pass; job commands run locally except Gradle and Maestro                                                                                                                                                                                         |
-| 1.11 | Docs, EAS recipe, review           | Docs done; independent review pending    | README, AGENTS.md, architecture, dependencies, module docs, six starter ADRs, unverified EAS recipe                                                                                                                                                                                                |
+| 1.11 | Docs, EAS recipe, review           | Independent review GO WITH FIXES         | README, AGENTS.md, architecture, dependencies, module docs, six starter ADRs, unverified EAS recipe                                                                                                                                                                                                |
 
 Phase 1 is **not** marked complete: the Definition of Done requires every acceptance check to pass, and the Android and Maestro checks above have not run.
 
@@ -94,6 +94,14 @@ The full and freshly initialized minimal profiles passed validation. The full va
 and passed 71 Jest and 17 script tests. Native drift and the iOS simulator build passed. Evidence
 and dependency advisories are in the starter’s `docs/verification.md` and `docs/dependencies.md`.
 
-The implementation and evidence are ready for independent review with the owner’s deferrals
-recorded above. Phase 1 completion still depends on the Android and Maestro results and the
-independent review. The Phase 0–10 roadmap has not changed.
+The independent review returned **GO WITH FIXES**, with zero blockers and zero high-severity
+findings. The owner accepted findings 1–3 as resolved. Findings 4–8 are implemented and locally
+verified, including the sign-in race regression, the offline safe-area and navigation tests,
+the public theme exports, and the compatibility and advisory records. Full validation passed
+148 Jest and 93 script tests. The auth-free minimal profile passed 72 Jest and 18 script tests.
+The offline layout is verified at code level. Device visuals, Android and signing, Maestro,
+and hosted CI remain open release gates.
+
+Phase 2 remains unstarted. It inherits ADR-0013. At kickoff, re-check the
+[patched Next.js release and ESLint peer conflict](docs/compatibility/2026-12-baseline.md#nextjs-starter)
+before scaffolding.

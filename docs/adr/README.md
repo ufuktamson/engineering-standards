@@ -12,6 +12,9 @@ ADRs record decisions that are expensive to reverse or that someone will later a
 
 ## Index
 
+ADR-0013 supersedes the client-generation steps in ADR-0007 while the TypeScript compatibility
+exception applies. Keep following ADR-0007 for server generation and the vendored contract flow.
+
 | ADR                                                                                        | Title                                                                        | Status                       |
 | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- | ---------------------------- |
 | [0001](0001-polyrepo-and-standards-as-reference.md)                                        | Polyrepo with self-contained starters; standards as reference only           | Accepted                     |

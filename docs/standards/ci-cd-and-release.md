@@ -18,6 +18,8 @@ Every starter exposes the same top-level scripts:
 Use Knip with the starter’s framework and test plugins. Expose `npm run knip` and run it from
 `npm run validate`. Document package-specific exceptions when a framework or optional recipe
 loads a dependency indirectly. Retain the ESLint, Prettier, test, Gitleaks and Renovate gates.
+Run Gitleaks in the existing `ci.yml` checks job with a full checkout and a SHA-pinned action.
+Scan all fetched Git history and keep pull request comments and report uploads disabled.
 
 Husky and lint-staged are approved local conveniences for formatting and linting staged files.
 Add their local hook setup with the public contributor workflow in Phase 5. Commitlint checks

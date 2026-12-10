@@ -93,7 +93,7 @@ Acceptance: RNTL tests prove that switching language re-renders translated text,
 
 ### 1.6 Optional authentication against a local stub
 
-- First vendor `contracts/openapi.json` for the [reference auth API](../standards/api-contracts.md#reference-auth-api), then `npm run contract:types` (`openapi-typescript`).
+- Vendor `contracts/openapi.json` for the [reference auth API](../standards/api-contracts.md#reference-auth-api). Hand-write the request, response and error-code types and check them against the vendored contract in Jest, as required by [ADR-0013](../adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md).
 - `scripts/auth-stub-server.mjs`: Node.js `http` only, no dependencies; implements the contract, including rotation, the superseded grace window, reuse revocation and `revokeSession`. Development and test use only; never bundled.
 - `auth` feature: sign-in (React Hook Form plus Yup), registration hidden on `404`, session (access token in memory, refresh token in SecureStore, A-RN8), single-flight refresh, one retry boundary, sign-out via `POST /v1/auth/sessions/revoke`, signed-in and signed-out navigation groups. `EXPO_PUBLIC_API_URL` is validated only by this module.
 - `starter.modules.json` entry and `docs/modules/auth.md`.
