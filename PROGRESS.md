@@ -332,7 +332,7 @@ Open:
 - **Not verified:** iOS simulator and Android emulator builds of the composed mobile app, and mobile sign-in through the app UI. The local Android SDK lacks platform 37; no SDK packages or Maestro were installed.
 - **Default sources:** generation with the default GitHub URLs remains unverified. The Next.js pin `6f8c071` needs to be made reachable. The private preview uses `TAMSON_STARTERS_SOURCE` with local clones.
 - **Release gates unchanged:** G-NX1, hosted CI, native builds, Maestro, signing and device verification apply to the full stack too.
-- **Dependabot (engineering-standards):** a newly reported low-severity alert is recorded as pending investigation; it was not examined or remediated in Phase 8.
+- **Dependabot (engineering-standards):** the low-severity alert is the KaTeX advisory already accepted as R-0-8. It was re-checked on 2026-12-11; see [Dependency security update](#dependency-security-update-2026-12-11).
 
 ## Final acceptance polish (2026-12-11)
 
@@ -388,6 +388,28 @@ step, and it is intended for <https://ufuktamson.github.io/tamson-starter-kits/>
 - **Open:** creating the public repository, deploying GitHub Pages and checking the hosted site
   remain launch tasks for the owner. Application code, dependencies and the full-stack pins are
   unchanged.
+
+## Dependency security update (2026-12-11)
+
+Open Dependabot alerts on the seven repositories were read with the GitHub CLI. Four
+repositories had none: `tamson-starter-kits`, `nextjs-starter`, `fullstack-starter` and
+`create-tamson-app`.
+
+| Repository              | Alerts                                                                              | Result                                                                                                                                                                                                                     |
+| ----------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `nestjs-starter`        | `glob` ×2 and `minimatch` ×2, moderate, production graph                            | **Fixed** (`2c28ff4`). `gaxios` 7.1.3 → 7.1.4 for `gcp-metadata` only removes an unused `rimraf` → `glob` 10 → `minimatch` 9 chain. `npm audit --omit=dev`: 0                                                              |
+| `nestjs-starter`        | `minimatch` GHSA-3924-r96c-gp9w, low, development                                   | **Fixed** (`2c28ff4`). `@nestjs/cli`'s exact `minimatch` 11.0.9 → 11.0.12                                                                                                                                                  |
+| `nestjs-starter`        | `minimatch` 9.0.9 under `@swc/cli`, moderate, development                           | **Accepted.** The two advisories are fixed only in `minimatch` 11, a rewritten matcher. `@swc/cli` uses `minimatch` only for `--only`/`--ignore`, which the project does not pass                                          |
+| `react-native-starter`  | `css-what` ×3, `minimatch` ×2 (production graph); `glob` ×3 (development), moderate | **Accepted, re-checked.** No upstream release allows the fixes; each needs a major-version override. The CSS parser loads only through `react-native-svg/css`, which the starter does not import. The rest is Node tooling |
+| `engineering-standards` | `katex` GHSA-238p-pmpm-9mq7, low, development                                       | **Accepted** (R-0-8). `micromark-extension-math` still requires `^0.16.0`, and markdownlint does not invoke the renderer                                                                                                   |
+
+The two NestJS overrides follow the `effect` precedent: same major line, scoped to one parent,
+with removal conditions in `nestjs-starter/docs/dependencies.md`. The full-stack NestJS pin moved
+from `d27c922` to `2c28ff4` (fullstack-starter `bf73406`). The module manifest and initializer are
+unchanged, and all 144 selections still map. Targeted checks: 48 NestJS unit tests, `nest build`,
+OpenTelemetry and `gcp-metadata` loading through `gaxios` 7.1.4, and a fresh `npm ci` at the new
+pin. The GitHub alerts close only after the commits are pushed. The React Native, `@swc/cli` and
+KaTeX alerts stay open until upstream releases allow the fixes.
 
 ## Owner decisions (2026-12-11)
 
