@@ -58,7 +58,7 @@ Cancelled by the owner on 2026-12-11. Tamson Starter Kits stay agnostic of AI pr
 These deliverables gate Phase 10. They are planned only; nothing has been built yet.
 
 - **Official documentation website on GitHub Pages.** It is a project site served from a Tamson repository. The owner's user site (`ufuktamson.github.io`, the existing portfolio) and its custom domain stay unchanged. The documentation is beginner-friendly, educational and comprehensive. It explains every meaningful technology and feature: what it is, why it exists, its benefits and practical usage. Claims follow the evidence rules in the release criteria below. Exit: the site is published from a reviewed source, covers all six repositories, and its links and examples are checked.
-- **Final developer acceptance test.** A developer builds a sample application with the released starters and CLI, following only the published documentation. The scope is defined by the owner when the test starts. Exit: the owner accepts the result, and the findings are fixed or recorded.
+- **AI-assisted development guide.** Include a provider-neutral walkthrough on the documentation website. Show how to use the starter instructions, scope a feature, review proposed changes and verify them with the project's existing checks.
 
 ### Phase 10: Open-source launch
 

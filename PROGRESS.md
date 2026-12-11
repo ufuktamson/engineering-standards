@@ -18,7 +18,7 @@ Last updated: 2026-12-11
 | 7     | npm publication                              | **Prepared locally**: private candidate packed and installed offline; publication and release gates remain open                                               |
 | 8     | Full-stack starter                           | **Complete locally**: implementation and independent review remediation complete; pushed to the private repository; hosted CI and release gates remain open   |
 | 9     | Agent platform integration                   | **Cancelled** (owner, 2026-12-11): the kits stay AI-provider, IDE and project-management-tool agnostic                                                        |
-| 10    | Open-source launch                           | Not started; it waits for the documentation website and the final acceptance test ([ROADMAP](ROADMAP.md#before-public-launch)).                               |
+| 10    | Open-source launch                           | Not started. The documentation website and AI-assisted development guide remain launch prerequisites ([ROADMAP](ROADMAP.md#before-public-launch)).            |
 
 ## Phase 0 review findings (independent review verdict: GO WITH FIXES)
 
@@ -346,13 +346,17 @@ the presentation changes. The acceptance project stayed untouched during remedia
 - The web and mobile starters have refreshed home examples and reusable sign-in and registration
   layouts. Next.js keeps the theme provider across account changes and loads a fresh document
   for language changes. Production CSP and account-scoped state reset remain in effect.
-- The latest pins are NestJS `9f7639b`, Next.js `110df3b` and React Native `6c8abb3`.
-  These commits must be made reachable before synchronizing the full-stack template for private
-  GitHub generation. Local verification uses `TAMSON_STARTERS_SOURCE`.
-- A fresh Full generation from those pins passed the staged app gates and shared contract
+- A fresh Full generation using NestJS `9f7639b`, Next.js `110df3b` and React Native `6c8abb3`
+  passed the staged app gates and shared contract
   check. A separate direct Minimal Next.js generation passed. With port 3000 taken, the
   Full stack reported ready on 3001 and shut both apps down on SIGTERM. Verification details
   are in `fullstack-starter/docs/verification.md`.
+- The independent review follow-up fixed SIGHUP shutdown and listener cleanup, narrow menu
+  wrapping, Android release verification for temporary IDs, grouping of startup commands,
+  duplicate mobile auth titles and web port guidance. Targeted checks passed in the CLI,
+  all three standalone starters and the full-stack scripts. The updated full-stack pins are
+  NestJS `f7f0e7c`, Next.js `3c7b6f2` and React Native `badaf91`. The starter module
+  manifests stayed byte-identical. Native release builds remain unverified.
 - G-NX1, hosted CI, native release checks, stable starter tags and npm publication approval
   remain open. The GitHub Pages documentation site stays a separate task.
 
@@ -361,4 +365,4 @@ the presentation changes. The acceptance project stayed untouched during remedia
 - **Phase 8:** the local implementation and the review remediation are complete.
 - **Phase 9 is cancelled.** Tamson stays agnostic of AI providers, IDEs and project-management tools; no private agent platform was accessed.
 - **Before public launch:** an official documentation website on GitHub Pages. It is a project site that leaves the owner's existing portfolio unchanged. It must be beginner-friendly, educational and comprehensive, explaining every meaningful technology and feature, why it exists, its benefits and its practical use. It is planned only; no site work has started.
-- **Preserved:** the final developer acceptance test and Phase 10 ([ROADMAP](ROADMAP.md#before-public-launch)).
+- **Acceptance roadmap:** the standalone CRUD implementation test was removed as a launch requirement. The AI-assisted development guide and Phase 10 remain on the [roadmap](ROADMAP.md#before-public-launch).
