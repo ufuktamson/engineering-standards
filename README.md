@@ -28,8 +28,9 @@ The starters are meant to be more than a list of packages an assistant could ins
 | `nestjs-starter`        | NestJS modular-monolith REST API template                | 3     |
 | `create-tamson-app`     | CLI that generates projects from tagged starter releases | 6–7   |
 | `fullstack-starter`     | Integrated mobile, web and API starter                   | 8     |
+| `tamson-starter-kits`   | Official website and documentation (GitHub Pages)        | 10    |
 
-All are planned as public repositories under the `ufuktamson` GitHub account. Nothing is published yet. Status: [PROGRESS.md](PROGRESS.md). Plan: [ROADMAP.md](ROADMAP.md).
+All are planned as public repositories under the `ufuktamson` GitHub account. Nothing is published yet. The documentation website will be served at <https://ufuktamson.github.io/tamson-starter-kits/>; it is built locally and not yet deployed. Status: [PROGRESS.md](PROGRESS.md). Plan: [ROADMAP.md](ROADMAP.md).
 
 ## How this repository relates to the starters
 

@@ -18,7 +18,7 @@ Last updated: 2026-12-11
 | 7     | npm publication                              | **Prepared locally**: private candidate packed and installed offline; publication and release gates remain open                                               |
 | 8     | Full-stack starter                           | **Complete locally**: implementation and independent review remediation complete; pushed to the private repository; hosted CI and release gates remain open   |
 | 9     | Agent platform integration                   | **Cancelled** (owner, 2026-12-11): the kits stay AI-provider, IDE and project-management-tool agnostic                                                        |
-| 10    | Open-source launch                           | Not started. The documentation website and AI-assisted development guide remain launch prerequisites ([ROADMAP](ROADMAP.md#before-public-launch)).            |
+| 10    | Open-source launch                           | Not started. The documentation website and AI-assisted development guide are built locally, not deployed ([ROADMAP](ROADMAP.md#before-public-launch)).        |
 
 ## Phase 0 review findings (independent review verdict: GO WITH FIXES)
 
@@ -359,6 +359,35 @@ the presentation changes. The acceptance project stayed untouched during remedia
   manifests stayed byte-identical. Native release builds remain unverified.
 - G-NX1, hosted CI, native release checks, stable starter tags and npm publication approval
   remain open. The GitHub Pages documentation site stays a separate task.
+
+## Documentation website (2026-12-11)
+
+A seventh local repository, `tamson-starter-kits` (MIT, `main`, no remote), holds the official
+website and documentation. It is plain HTML, CSS and JavaScript with no dependencies or build
+step, and it is intended for <https://ufuktamson.github.io/tamson-starter-kits/>. It is not deployed.
+
+- **Content:** a home page and 18 documentation pages. They cover Why Tamson, Getting Started,
+  the CLI, the four starters, technology guides, architecture, the AI-assisted development
+  guide with reusable prompts, engineering standards, security, testing and CI/CD, deployment,
+  troubleshooting, FAQ, and community with the release status and roadmap. Commands, prompts
+  and versions come from the repositories. The site has no testimonials, invented statistics, analytics
+  or cookies.
+- **Features:** light and dark themes, client-side search, sticky navigation, a table of
+  contents, copyable and highlighted code, a replay of the real CLI prompts, keyboard support
+  and reduced-motion support.
+- **Validation (local):** a static check of the 19 pages found no broken tags, duplicate IDs,
+  internal links or anchors. A Playwright and axe run in Chrome passed 48 of 48 checks, both
+  under the GitHub Pages subpath and from a server at the repository root. It used the copies
+  already installed in `nextjs-starter` and covered both themes, desktop, tablet and mobile
+  widths, search, keyboard navigation, deep links and reduced motion. External links and the
+  hosted site are unchecked.
+- **READMEs:** a flagship README for `tamson-starter-kits`. The `create-tamson-app` README now
+  presents the product for npm and keeps the private-preview and future npm instructions
+  separate. The starter READMEs link to the site inside their setup-only blocks, so generated
+  projects are unchanged.
+- **Open:** creating the public repository, deploying GitHub Pages and checking the hosted site
+  remain launch tasks for the owner. Application code, dependencies and the full-stack pins are
+  unchanged.
 
 ## Owner decisions (2026-12-11)
 
