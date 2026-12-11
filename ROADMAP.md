@@ -49,13 +49,20 @@ Scope: verify that the npm package name `create-tamson-app` can be claimed at re
 
 Scope: `fullstack-starter`, composing mobile, web and API with the shared contract flow. Whether it is a composition guide over the three repositories or one repository is decided by an ADR at phase start. Exit: one command sequence brings up the full stack locally; independent review complete.
 
-### Phase 9: Agent platform integration
+### Phase 9: Agent platform integration (cancelled)
 
-Scope: integrate the starters with an existing proprietary agent platform. That platform is private: it is not accessed, published or copied before this phase, and integration must respect commercial code ownership and private repository boundaries (public repositories may expose integration points; private code stays private). Detailed scope is defined at phase start.
+Cancelled by the owner on 2026-12-11. Tamson Starter Kits stay agnostic of AI providers, IDEs and project-management tools: agent guidance remains plain `AGENTS.md` files ([ADR-0010](docs/adr/0010-agents-md-as-primary-agent-contract.md)), and no repository integrates or references a private agent product.
+
+### Before public launch
+
+These deliverables gate Phase 10. They are planned only; nothing has been built yet.
+
+- **Official documentation website on GitHub Pages.** It is a project site served from a Tamson repository. The owner's user site (`ufuktamson.github.io`, the existing portfolio) and its custom domain stay unchanged. The documentation is beginner-friendly, educational and comprehensive. It explains every meaningful technology and feature: what it is, why it exists, its benefits and practical usage. Claims follow the evidence rules in the release criteria below. Exit: the site is published from a reviewed source, covers all six repositories, and its links and examples are checked.
+- **Final developer acceptance test.** A developer builds a sample application with the released starters and CLI, following only the published documentation. The scope is defined by the owner when the test starts. Exit: the owner accepts the result, and the findings are fixed or recorded.
 
 ### Phase 10: Open-source launch
 
-Scope: public announcement, documentation site or landing README, contribution onboarding, issue triage process. Exit: launch materials make only claims supported by recorded evidence.
+Scope: public announcement, the documentation website above, contribution onboarding and an issue triage process. Exit: launch materials make only claims supported by recorded evidence.
 
 ## Open-source release criteria
 

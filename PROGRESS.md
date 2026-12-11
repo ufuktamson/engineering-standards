@@ -6,19 +6,19 @@ Last updated: 2026-12-11
 
 ## Phase overview
 
-| Phase | Scope                                        | Status                                                                                                                                                            |
-| ----- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                                                    |
-| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7)                                 |
-| 2     | Next.js starter                              | **Independent review remediated locally**. ADR-0015 accepted. Release gate G-NX1 open.                                                                            |
-| 3     | NestJS starter                               | **Independent review remediated locally**. Hosted CI remains open.                                                                                                |
-| 4     | Integration and quality                      | **Complete locally**: clients pass against the real NestJS API; backlog closed. G-NX1, P4/P7 and hosted CI remain release gates                                   |
-| 5     | GitHub public release of the three starters  | **Private preparation in progress**. Four histories pushed; hosted verification and public release gates remain open                                              |
-| 6     | `create-tamson-app` CLI development          | **Complete locally**: CLI generates all three starters (minimal, full) on macOS and Linux; every valid module selection checked (B6-1 closed); hosted CI open     |
-| 7     | npm publication                              | **Prepared locally**: private candidate packed and installed offline; publication and release gates remain open                                                   |
-| 8     | Full-stack starter                           | **Complete locally**: independent findings remediated; fresh Full generation, Quick Start and cross-app sign-in verified; hosted CI and release gates remain open |
-| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                                                              |
-| 10    | Open-source launch                           | Not started                                                                                                                                                       |
+| Phase | Scope                                        | Status                                                                                                                                                        |
+| ----- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                                                |
+| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7)                             |
+| 2     | Next.js starter                              | **Independent review remediated locally**. ADR-0015 accepted. Release gate G-NX1 open.                                                                        |
+| 3     | NestJS starter                               | **Independent review remediated locally**. Hosted CI remains open.                                                                                            |
+| 4     | Integration and quality                      | **Complete locally**: clients pass against the real NestJS API; backlog closed. G-NX1, P4/P7 and hosted CI remain release gates                               |
+| 5     | GitHub public release of the three starters  | **Private preparation in progress**. Four histories pushed; hosted verification and public release gates remain open                                          |
+| 6     | `create-tamson-app` CLI development          | **Complete locally**: CLI generates all three starters (minimal, full) on macOS and Linux; every valid module selection checked (B6-1 closed); hosted CI open |
+| 7     | npm publication                              | **Prepared locally**: private candidate packed and installed offline; publication and release gates remain open                                               |
+| 8     | Full-stack starter                           | **Complete locally**: implementation and independent review remediation complete; pushed to the private repository; hosted CI and release gates remain open   |
+| 9     | Agent platform integration                   | **Cancelled** (owner, 2026-12-11): the kits stay AI-provider, IDE and project-management-tool agnostic                                                        |
+| 10    | Open-source launch                           | Not started; it waits for the documentation website and the final acceptance test ([ROADMAP](ROADMAP.md#before-public-launch)).                               |
 
 ## Phase 0 review findings (independent review verdict: GO WITH FIXES)
 
@@ -311,7 +311,7 @@ Owner's Phase 6 brief. [Specification and evidence](docs/phases/phase-6-create-t
 
 ## Phase 8 full-stack starter (2026-12-11)
 
-New local repository `fullstack-starter` (no remote, MIT, `FUNDING.yml`, AGENTS.md, CI). [ADR-0017](docs/adr/0017-fullstack-starter-composes-pinned-starters.md) records the composition decision. Evidence: `fullstack-starter/docs/verification.md`.
+Repository `fullstack-starter` (private GitHub remote since 2026-12-11, MIT, `FUNDING.yml`, AGENTS.md, CI). [ADR-0017](docs/adr/0017-fullstack-starter-composes-pinned-starters.md) records the composition decision. Evidence: `fullstack-starter/docs/verification.md`.
 
 | #   | Milestone                        | Status | Evidence summary                                                                                                                                |
 | --- | -------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -333,3 +333,10 @@ Open:
 - **Default sources:** generation with the default GitHub URLs remains unverified. The Next.js pin `6f8c071` needs to be made reachable. The private preview uses `TAMSON_STARTERS_SOURCE` with local clones.
 - **Release gates unchanged:** G-NX1, hosted CI, native builds, Maestro, signing and device verification apply to the full stack too.
 - **Dependabot (engineering-standards):** a newly reported low-severity alert is recorded as pending investigation; it was not examined or remediated in Phase 8.
+
+## Owner decisions (2026-12-11)
+
+- **Phase 8:** the local implementation and the review remediation are complete.
+- **Phase 9 is cancelled.** Tamson stays agnostic of AI providers, IDEs and project-management tools; no private agent platform was accessed.
+- **Before public launch:** an official documentation website on GitHub Pages. It is a project site that leaves the owner's existing portfolio unchanged. It must be beginner-friendly, educational and comprehensive, explaining every meaningful technology and feature, why it exists, its benefits and its practical use. It is planned only; no site work has started.
+- **Preserved:** the final developer acceptance test and Phase 10 ([ROADMAP](ROADMAP.md#before-public-launch)).
