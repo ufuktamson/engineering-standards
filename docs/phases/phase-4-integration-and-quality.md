@@ -32,8 +32,10 @@ Dockerfile, with 60-second access tokens.
 Run 3 covered the following:
 
 - **Registration and cross-client sign-in:** web → mobile and mobile → web, plus the current user.
-- **Expiry and refresh:** real access-token expiry. Three tabs or three concurrent calls caused one
-  rotation, and the replaced token answered `REFRESH_TOKEN_SUPERSEDED`.
+- **Expiry and refresh:** after real access-token expiry, all three web tabs loaded the account and
+  the browser credential changed. Three concurrent mobile calls succeeded, and the old refresh token
+  answered `REFRESH_TOKEN_SUPERSEDED`. The Next.js stub-backed auth tests count refresh requests
+  for single-flight.
 - **Isolation:** account switching in one browser, isolated browsers, and isolated devices.
 - **Sign-out:** refresh afterwards answered `REFRESH_TOKEN_INVALID`.
 - **Password policy:** `passwordCommon` and `passwordTooShort` from the server, shown in English and
@@ -42,7 +44,7 @@ Run 3 covered the following:
   `EMAIL_TAKEN` and `RATE_LIMITED`.
 - **Rate limits:** per visitor (11 attempts limited one visitor, not another).
 - **Outage:** while the API was down, the web showed `unavailable` and the mobile session state was
-  `unavailable`. Both recovered after restart.
+  `unavailable`. After restart the web signed in again and mobile restored its stored session.
 
 ## 4.2 Contract compatibility
 
@@ -137,6 +139,17 @@ agent, and claims no productivity effect. The clones and their demo features wer
 
 Not run: fresh initialization of the starters (the initializer changes are covered by script tests;
 earlier fresh-init evidence stands), native iOS or Android builds, and hosted CI.
+
+### Delta-review checks
+
+The targeted rerun reused the Next.js production build and the cached NestJS images. Two live
+Playwright tests passed (proxy-backed rate limiting and web fresh sign-in after restart). The live
+React Native outage test passed (stored session restoration). Both outage tests used a Compose path
+containing spaces, a dollar sign and shell metacharacters. The web rate-limit assertion failed when
+the test edge preserved the forged header. The Next.js forwarding and stub-backed auth suites
+passed 40 tests. A separate runner probe confirmed that all three suite invocations preserved the
+exact Compose path across the command handoff. See the
+[integration procedure](../process/cross-starter-integration.md) for the coverage boundaries.
 
 ## 4.8 Release gates
 

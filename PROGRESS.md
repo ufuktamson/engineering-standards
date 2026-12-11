@@ -236,6 +236,15 @@ Owner's Phase 4 brief, executed 2026-12-11. [Specification and evidence](docs/ph
 
 O3 remains resolved: the custom NestJS auth module and the 15-minute access-token lifetime are retained.
 
+### Delta-review closure
+
+- Production address forwarding requires an overwriting edge, private Next.js access and exact API
+  trusted peers. It remains off by default. The proxy-backed regression exercised the real rate limit.
+- Both live outage suites pass executable and argument arrays to `execFileSync`. The targeted web
+  and mobile outage checks passed with spaces, a dollar sign and shell metacharacters in the Compose path.
+- The records distinguish live refresh outcomes, stub-backed single-flight assertions and fresh
+  web sign-in after restart. [Targeted evidence](docs/phases/phase-4-integration-and-quality.md#delta-review-checks).
+
 ### Release gates (open)
 
 - **G-NX1:** open until the announced 2026-12-15 Next.js security release is available, adopted and verified. `latest` is 16.5.1 on 2026-12-11.
