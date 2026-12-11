@@ -43,7 +43,7 @@ Scope: a CLI that downloads a tagged starter release and runs that starter's own
 
 ### Phase 7: npm publication
 
-Scope: verify that the npm package name `create-tamson-app` is available (not checked or reserved yet), publish with provenance, document `npm create tamson-app`. Exit: published package installs and generates projects from a clean machine.
+Scope: verify that the npm package name `create-tamson-app` can be claimed at release time, publish with provenance, document `npm create tamson-app`. Exit: published package installs and generates projects from a clean machine.
 
 ### Phase 8: Full-stack starter
 

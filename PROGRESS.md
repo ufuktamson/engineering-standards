@@ -15,7 +15,7 @@ Last updated: 2026-12-11
 | 4     | Integration and quality                      | **Complete locally**: clients pass against the real NestJS API; backlog closed. G-NX1, P4/P7 and hosted CI remain release gates                               |
 | 5     | GitHub public release of the three starters  | **Private preparation in progress**. Four histories pushed; hosted verification and public release gates remain open                                          |
 | 6     | `create-tamson-app` CLI development          | **Complete locally**: CLI generates all three starters (minimal, full) on macOS and Linux; every valid module selection checked (B6-1 closed); hosted CI open |
-| 7     | npm publication                              | Not started; package name availability not yet checked                                                                                                        |
+| 7     | npm publication                              | **Prepared locally**: private candidate packed and installed offline; publication and release gates remain open                                               |
 | 8     | Full-stack starter                           | Not started                                                                                                                                                   |
 | 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                                                          |
 | 10    | Open-source launch                           | Not started                                                                                                                                                   |
@@ -301,5 +301,10 @@ Owner's Phase 6 brief. [Specification and evidence](docs/phases/phase-6-create-t
 - **Hosted CI** for the CLI and the starters' `check:modules` steps is unverified; the account's Actions minutes were used up (owner, 2026-12-11). Its generation matrix needs a read-only `STARTERS_READ_TOKEN` secret while the starters are private.
 - **Release tags:** none exist yet. The default version (the latest `vX.Y.Z` tag) is verified with fixture repositories only.
 - **Starter fixes are local:** the starter fixes above are not pushed.
-- **Phase 7:** the npm name `create-tamson-app` is still unchecked (O4).
 - **Release gates:** G-NX1, React Native P4/P7 (Android builds, signing, Maestro, deep links, device visuals) and the hosted CI gates remain open.
+
+## Phase 7 npm publication preparation
+
+- `create-tamson-app@0.1.0` keeps `private: true`. Its allowlist contains 14 built JavaScript files plus npm's standard manifest, README and MIT license. A local tarball installed offline, and the installed executable resolved and passed help and version checks. See `create-tamson-app/docs/verification.md`.
+- The public npm registry returned HTTP 404 for `create-tamson-app` on 2026-12-11. O4 remains open until the owner confirms the name can be claimed at release time. `create-tamson-app/docs/release.md` records the first-release 2FA and provenance procedure and the subsequent trusted-publishing setup.
+- Before publication, close the existing release gates, authorize public source repositories and compatible stable tags for all three starters, and verify default generation from the packaged CLI without credentials. GitHub Sponsors onboarding for `ufuktamson` remains an owner action to activate sponsorships.
