@@ -334,6 +334,28 @@ Open:
 - **Release gates unchanged:** G-NX1, hosted CI, native builds, Maestro, signing and device verification apply to the full stack too.
 - **Dependabot (engineering-standards):** a newly reported low-severity alert is recorded as pending investigation; it was not examined or remediated in Phase 8.
 
+## Final acceptance polish (2026-12-11)
+
+The owner generated an acceptance project from the private repositories, ran the full services, built iOS and
+verified shared sign-in, logout, language and theme switching. That device evidence predates
+the presentation changes. The acceptance project stayed untouched during remediation.
+
+- The CLI and initializers now share beginner-oriented setup language, numbered plain-text mode,
+  optional diagnostics, feature explanations and starter-owned startup commands. Normal setup
+  uses development defaults. The legal owner is always supplied explicitly.
+- The web and mobile starters have refreshed home examples and reusable sign-in and registration
+  layouts. Next.js keeps the theme provider across account changes and loads a fresh document
+  for language changes. Production CSP and account-scoped state reset remain in effect.
+- The latest pins are NestJS `9f7639b`, Next.js `110df3b` and React Native `6c8abb3`.
+  These commits must be made reachable before synchronizing the full-stack template for private
+  GitHub generation. Local verification uses `TAMSON_STARTERS_SOURCE`.
+- A fresh Full generation from those pins passed the staged app gates and shared contract
+  check. A separate direct Minimal Next.js generation passed. With port 3000 taken, the
+  Full stack reported ready on 3001 and shut both apps down on SIGTERM. Verification details
+  are in `fullstack-starter/docs/verification.md`.
+- G-NX1, hosted CI, native release checks, stable starter tags and npm publication approval
+  remain open. The GitHub Pages documentation site stays a separate task.
+
 ## Owner decisions (2026-12-11)
 
 - **Phase 8:** the local implementation and the review remediation are complete.

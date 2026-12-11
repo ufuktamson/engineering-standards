@@ -6,6 +6,12 @@ How a new project is generated from a starter, given its identity, configured, a
 
 `scripts/init-project.mjs`, run as `npm run init`, uses Node.js built-ins only and supports interactive prompts, `--config <file>` (non-interactive, used by CI and `create-tamson-app`) and `--dry-run` (steps 1–2 plus the printed plan; nothing is written).
 
+Ask for the project name, code owner and feature choices in plain language. Use development
+defaults for production addresses and mobile identifiers, and expose explicit overrides in
+Advanced settings and config files. Describe each feature's purpose, technology and optional
+dependencies. Offer `--plain` for numbered, unstyled menus and `--verbose` for diagnostics.
+The initializer supplies the startup commands, and the CLI presents them after saving the project.
+
 | Step                                 | What happens                                                                                                                                                                                                                                                                                                                                                                       | Where                                              | On failure                                                                           |
 | ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | 1. Validate inputs and prerequisites | Node.js version; required tools; every input checked against the [identity rules](#identity-validation-rules); selected modules' declared dependencies satisfied; the plan is printed and, interactively, confirmed                                                                                                                                                                | Read-only                                          | Nothing changed; fix and re-run                                                      |

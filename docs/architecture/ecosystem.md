@@ -17,6 +17,10 @@ react-native-starter    nextjs-starter    nestjs-starter      (independent GitHu
 - The only data flow between starters is the OpenAPI document, copied explicitly ([ADR-0007](../adr/0007-openapi-contract-flow.md)).
 - `fullstack-starter` pins one commit of each starter and runs their own initializers into `apps/` ([ADR-0017](../adr/0017-fullstack-starter-composes-pinned-starters.md)); it contains no app code.
 
+The starters teach through working examples that can be replaced as a product grows. The CLI,
+generated projects and engineering instructions work independently of any AI provider, IDE
+or project-management tool.
+
 ## Shared architectural model
 
 All three starters follow the same model ([ADR-0005](../adr/0005-feature-oriented-architecture-and-module-boundaries.md)):
