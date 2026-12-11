@@ -13,7 +13,7 @@ Last updated: 2026-12-11
 | 2     | Next.js starter                              | **Independent review remediated locally**. ADR-0015 accepted. Release gate G-NX1 open.                                            |
 | 3     | NestJS starter                               | **Independent review remediated locally**. Hosted CI remains open.                                                                |
 | 4     | Integration and quality                      | **Complete locally**: clients pass against the real NestJS API; backlog closed. G-NX1, P4/P7 and hosted CI remain release gates   |
-| 5     | GitHub public release of the three starters  | Not started                                                                                                                       |
+| 5     | GitHub public release of the three starters  | **Private preparation in progress**. Four histories pushed; hosted verification and public release gates remain open              |
 | 6     | `create-tamson-app` CLI development          | Not started                                                                                                                       |
 | 7     | npm publication                              | Not started; package name availability not yet checked                                                                            |
 | 8     | Full-stack starter                           | Not started                                                                                                                       |
@@ -251,4 +251,28 @@ O3 remains resolved: the custom NestJS auth module and the 15-minute access-toke
 - **React Native (P4, P7):** Android builds, APK and AAB signing, Maestro, native deep links and device visual checks remain deferred; no Android SDK or Maestro was installed.
 - **Hosted CI:** GitHub-hosted workflow runs remain unverified; the workflows pass actionlint locally.
 
-**Phase 5 readiness:** the Phase 4 exit criteria are met locally. Phase 5 has not started and needs the owner's go-ahead; publication stays blocked by G-NX1 and requires hosted CI evidence. The Phase 0–10 roadmap is unchanged.
+**Phase 5 readiness at Phase 4 exit:** the local exit criteria were met. The owner subsequently authorized private release preparation.
+
+## Phase 5 private release preparation (2026-12-11)
+
+- GitHub confirmed all four repositories were empty and private with `main` configured as the
+  default branch under `ufuktamson`. The four existing histories now track `origin/main`.
+  Descriptions and topics are set. Template mode is enabled on the three starters.
+- Each default branch contains `.github/FUNDING.yml` with `github: ufuktamson`. GitHub reports that
+  `ufuktamson` has no Sponsors listing. The owner must complete Sponsors onboarding to receive
+  sponsorships.
+- Hosted checks exposed a formatting issue in the standards integration runner, stale cached
+  Node 26.13.1 in React Native and Next.js jobs that require 26.15.0 or newer, and a generated
+  Gitleaks report picked up by NestJS formatting. The runner was formatted, affected jobs now
+  check for the current Node 26 patch, and starter scans remove their local report after scanning.
+- Hosted reruns passed for engineering-standards (run `48764189824`), Next.js checks, both E2E
+  profiles and Docker (run `48764189476`), and NestJS checks, both test profiles and Docker
+  (run `48764187136`). React Native checks and native drift passed in run `48764190591`.
+- React Native hosted jobs reached Android debug builds for both profiles and iOS simulator
+  builds for both profiles. The initial Android E2E job stopped on the Node version mismatch
+  before signing or Maestro. The corrected mobile run `48764190493` was queued behind that run.
+  Its E2E signing check uses a disposable key. The store APK/AAB signing regression, native
+  deep links and device visual checks remain separate release gates.
+- All repositories remain private. G-NX1 remains open until the published December 15 Next.js
+  patch is adopted and verified. Native verification, hosted CI, and the public release criteria
+  still apply. The Phase 0–10 roadmap is unchanged.
