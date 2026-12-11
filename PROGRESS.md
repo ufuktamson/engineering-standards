@@ -362,6 +362,16 @@ the presentation changes. The acceptance project stayed untouched during remedia
 
 ## Owner decisions (2026-12-11)
 
+- **Final acceptance project:** the owner reported successful manual acceptance on web and iOS. The
+  follow-up changed only terminal UX, including technology labels, license-owner guidance,
+  vertical feature review, installation progress and a shorter service-readiness summary.
+  Android and release verification remain open, including native release signing, Maestro,
+  hosted CI, G-NX1, release tags and npm publication approval.
+- **Terminal UX verification:** 18 standalone prompt tests and eight targeted full-stack
+  tests passed. Local command fixtures exercised both successful and failed operations.
+  The full-stack pins now reference NestJS `d27c922`, Next.js `5cf49b0` and React Native
+  `37b6764`. Only feature titles changed in the module manifests. These pins are local.
+
 - **Phase 8:** the local implementation and the review remediation are complete.
 - **Phase 9 is cancelled.** Tamson stays agnostic of AI providers, IDEs and project-management tools; no private agent platform was accessed.
 - **Before public launch:** an official documentation website on GitHub Pages. It is a project site that leaves the owner's existing portfolio unchanged. It must be beginner-friendly, educational and comprehensive, explaining every meaningful technology and feature, why it exists, its benefits and its practical use. It is planned only; no site work has started.
