@@ -6,19 +6,19 @@ Last updated: 2026-12-11
 
 ## Phase overview
 
-| Phase | Scope                                        | Status                                                                                                                            |
-| ----- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                    |
-| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7) |
-| 2     | Next.js starter                              | **Independent review remediated locally**. ADR-0015 accepted. Release gate G-NX1 open.                                            |
-| 3     | NestJS starter                               | **Independent review remediated locally**. Hosted CI remains open.                                                                |
-| 4     | Integration and quality                      | **Complete locally**: clients pass against the real NestJS API; backlog closed. G-NX1, P4/P7 and hosted CI remain release gates   |
-| 5     | GitHub public release of the three starters  | **Private preparation in progress**. Four histories pushed; hosted verification and public release gates remain open              |
-| 6     | `create-tamson-app` CLI development          | **Complete locally**: CLI generates all three starters (minimal, full) on macOS and Linux; B6-1 and hosted CI remain open         |
-| 7     | npm publication                              | Not started; package name availability not yet checked                                                                            |
-| 8     | Full-stack starter                           | Not started                                                                                                                       |
-| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                              |
-| 10    | Open-source launch                           | Not started                                                                                                                       |
+| Phase | Scope                                        | Status                                                                                                                                                        |
+| ----- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                                                |
+| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7)                             |
+| 2     | Next.js starter                              | **Independent review remediated locally**. ADR-0015 accepted. Release gate G-NX1 open.                                                                        |
+| 3     | NestJS starter                               | **Independent review remediated locally**. Hosted CI remains open.                                                                                            |
+| 4     | Integration and quality                      | **Complete locally**: clients pass against the real NestJS API; backlog closed. G-NX1, P4/P7 and hosted CI remain release gates                               |
+| 5     | GitHub public release of the three starters  | **Private preparation in progress**. Four histories pushed; hosted verification and public release gates remain open                                          |
+| 6     | `create-tamson-app` CLI development          | **Complete locally**: CLI generates all three starters (minimal, full) on macOS and Linux; every valid module selection checked (B6-1 closed); hosted CI open |
+| 7     | npm publication                              | Not started; package name availability not yet checked                                                                                                        |
+| 8     | Full-stack starter                           | Not started                                                                                                                                                   |
+| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                                                          |
+| 10    | Open-source launch                           | Not started                                                                                                                                                   |
 
 ## Phase 0 review findings (independent review verdict: GO WITH FIXES)
 
@@ -288,17 +288,13 @@ Owner's Phase 6 brief. [Specification and evidence](docs/phases/phase-6-create-t
 | 6.3 | Real generation on macOS         | PASS                    | Six starter and profile combinations; GitHub over HTTPS; interactive; dry run; invalid input with cleanup                          |
 | 6.4 | Real generation on Linux         | PASS (local container)  | Six combinations in `node:26.15.0-bookworm-slim` (aarch64), same commits as macOS                                                  |
 | 6.5 | Starter defects found by the CLI | Fixed                   | Next.js `d9ed193`, `7c10885`, `a7e8c18`; NestJS `538fc39`, `ec5073e`; each with a script test that failed first                    |
+| 6.6 | Module selection matrix (B6-1)   | PASS                    | NestJS 24/24, Next.js 64/64, React Native 2/2; affected custom selections generated through the CLI                                |
 
 ### Open after Phase 6
 
-- **B6-1:** some custom NestJS module selections fail the starter's staged checks:
-  - without `queue`: Knip;
-  - without `redis` and `queue`: the residue check;
-  - without `auth` and `rbac`: Knip.
+- **B6-1 (closed 2026-12-11):** each starter has a setup-only `npm run check:modules` that stages every selection satisfying `dependsOn` and runs the static gates, script tests and residue check. NestJS: 24 of 24 (7 before). Next.js: 64 of 64 with and without Turkish, also with Vitest. React Native: 2 of 2. Fixes: NestJS `1ec5024` and `fe948df`, Next.js `ae5bb53`, React Native `1b51b0b`. They are module markers only; no Knip configuration changed. Invalid selections are rejected at step 1 with the fix. Six affected custom selections and an invalid one were generated end to end through the CLI. Evidence: create-tamson-app `docs/verification.md`.
 
-  The CLI fails safely. A general fix needs an owner decision on how Knip treats module public APIs. Other custom selections are unverified.
-
-- **Hosted CI** for the CLI is unverified. Its generation matrix needs a read-only `STARTERS_READ_TOKEN` secret while the starters are private.
+- **Hosted CI** for the CLI and the starters' `check:modules` steps is unverified; the account's Actions minutes were used up (owner, 2026-12-11). Its generation matrix needs a read-only `STARTERS_READ_TOKEN` secret while the starters are private.
 - **Release tags:** none exist yet. The default version (the latest `vX.Y.Z` tag) is verified with fixture repositories only.
 - **Starter fixes are local:** the starter fixes above are not pushed.
 - **Phase 7:** the npm name `create-tamson-app` is still unchecked (O4).

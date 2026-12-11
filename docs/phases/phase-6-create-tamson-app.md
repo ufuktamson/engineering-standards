@@ -59,13 +59,8 @@ Each fix has a script test that failed before it.
 
 ## 6.4 Open items
 
-- **B6-1:** some custom NestJS module selections fail staged checks:
-  - without `queue`: Knip;
-  - without `redis` and `queue`: the residue check;
-  - without `auth` and `rbac`: Knip.
+- **B6-1 (closed 2026-12-11):** each starter has a setup-only `npm run check:modules` that stages every selection satisfying `dependsOn` and runs the static gates, script tests and residue check. NestJS: 24 of 24 (7 before). Next.js: 64 of 64 with and without Turkish, also with Vitest. React Native: 2 of 2. Fixes: NestJS `1ec5024` and `fe948df`, Next.js `ae5bb53`, React Native `1b51b0b`. They are module markers only; no Knip configuration changed. Invalid selections are rejected at step 1 with the fix. Six affected custom selections and an invalid one were generated end to end through the CLI. Evidence: create-tamson-app `docs/verification.md`.
 
-  The CLI fails safely. A general fix needs an owner decision on how Knip treats module public APIs. Other custom selections, including Next.js ones, are unverified.
-
-- **Hosted CI:** the CLI workflow passes actionlint and is unverified on GitHub. Its generation matrix (Linux and macOS, three starters, two profiles) needs a read-only `STARTERS_READ_TOKEN` secret while the starters are private.
+- **Hosted CI:** the CLI workflow and the starters' new `check:modules` steps are unverified on GitHub; the owner reported the account's Actions minutes used up on 2026-12-11. The CLI workflow passes actionlint. Its generation matrix (Linux and macOS, three starters, two profiles) needs a read-only `STARTERS_READ_TOKEN` secret while the starters are private.
 - **Release tags:** none exist, so the default version path is verified with fixture repositories only.
 - **Phase 7:** the npm name `create-tamson-app` is still unchecked (O4), and `package.json` stays `"private": true` until then.
