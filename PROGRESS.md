@@ -6,19 +6,19 @@ Last updated: 2026-12-11
 
 ## Phase overview
 
-| Phase | Scope                                        | Status                                                                                                                                                        |
-| ----- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                                                |
-| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7)                             |
-| 2     | Next.js starter                              | **Independent review remediated locally**. ADR-0015 accepted. Release gate G-NX1 open.                                                                        |
-| 3     | NestJS starter                               | **Independent review remediated locally**. Hosted CI remains open.                                                                                            |
-| 4     | Integration and quality                      | **Complete locally**: clients pass against the real NestJS API; backlog closed. G-NX1, P4/P7 and hosted CI remain release gates                               |
-| 5     | GitHub public release of the three starters  | **Private preparation in progress**. Four histories pushed; hosted verification and public release gates remain open                                          |
-| 6     | `create-tamson-app` CLI development          | **Complete locally**: CLI generates all three starters (minimal, full) on macOS and Linux; every valid module selection checked (B6-1 closed); hosted CI open |
-| 7     | npm publication                              | **Prepared locally**: private candidate packed and installed offline; publication and release gates remain open                                               |
-| 8     | Full-stack starter                           | Not started                                                                                                                                                   |
-| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                                                          |
-| 10    | Open-source launch                           | Not started                                                                                                                                                   |
+| Phase | Scope                                        | Status                                                                                                                                                                                |
+| ----- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                                                                        |
+| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7)                                                     |
+| 2     | Next.js starter                              | **Independent review remediated locally**. ADR-0015 accepted. Release gate G-NX1 open.                                                                                                |
+| 3     | NestJS starter                               | **Independent review remediated locally**. Hosted CI remains open.                                                                                                                    |
+| 4     | Integration and quality                      | **Complete locally**: clients pass against the real NestJS API; backlog closed. G-NX1, P4/P7 and hosted CI remain release gates                                                       |
+| 5     | GitHub public release of the three starters  | **Private preparation in progress**. Four histories pushed; hosted verification and public release gates remain open                                                                  |
+| 6     | `create-tamson-app` CLI development          | **Complete locally**: CLI generates all three starters (minimal, full) on macOS and Linux; every valid module selection checked (B6-1 closed); hosted CI open                         |
+| 7     | npm publication                              | **Prepared locally**: private candidate packed and installed offline; publication and release gates remain open                                                                       |
+| 8     | Full-stack starter                           | **Implemented locally**: `fullstack-starter` composes pinned starters (ADR-0017); four generations, Quick Start and cross-app sign-in verified; independent review and hosted CI open |
+| 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                                                                                  |
+| 10    | Open-source launch                           | Not started                                                                                                                                                                           |
 
 ## Phase 0 review findings (independent review verdict: GO WITH FIXES)
 
@@ -308,3 +308,26 @@ Owner's Phase 6 brief. [Specification and evidence](docs/phases/phase-6-create-t
 - `create-tamson-app@0.1.0` keeps `private: true`. Its allowlist contains 14 built JavaScript files plus npm's standard manifest, README and MIT license. A local tarball installed offline, and the installed executable resolved and passed help and version checks. See `create-tamson-app/docs/verification.md`.
 - The public npm registry returned HTTP 404 for `create-tamson-app` on 2026-12-11. O4 remains open until the owner confirms the name can be claimed at release time. `create-tamson-app/docs/release.md` records the first-release 2FA and provenance procedure and the subsequent trusted-publishing setup.
 - Before publication, close the existing release gates, authorize public source repositories and compatible stable tags for all three starters, and verify default generation from the packaged CLI without credentials. GitHub Sponsors onboarding for `ufuktamson` remains an owner action to activate sponsorships.
+
+## Phase 8 full-stack starter (2026-12-11)
+
+New local repository `fullstack-starter` (no remote, MIT, `FUNDING.yml`, AGENTS.md, CI). [ADR-0017](docs/adr/0017-fullstack-starter-composes-pinned-starters.md) records the composition decision. Evidence: `fullstack-starter/docs/verification.md`.
+
+| #   | Milestone                        | Status | Evidence summary                                                                                                                                  |
+| --- | -------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 8.1 | Composition and initialization   | Done   | `stack.json` pins full commits; each starter's own `npm run init` into `apps/`; one question set; failure removes `apps/` and restores the root   |
+| 8.2 | Modules and profiles             | Done   | Recommended, Full, Minimal, Custom; sign-in is one stack module; 144 selections map to valid starter selections (`npm run check:modules`)         |
+| 8.3 | Environment and services         | Done   | `npm run setup` and `npm run dev` coordinate the API port, client URLs, generated secrets, PostgreSQL and Redis; free ports chosen and reported   |
+| 8.4 | create-tamson-app integration    | Done   | `fullstack` registry entry (CLI `eb4acf4`), 80 tests                                                                                              |
+| 8.5 | Generations and Quick Start      | PASS   | Recommended (interactive and flags), Minimal, Custom; every app's gates pass in the composed layout; dev API sign-up and sign-in                  |
+| 8.6 | Cross-app sign-in                | PASS   | `npm run test:integration`: web journeys 6/6 (Chrome), mobile auth client 8/8, web with the mobile account 1/1, against the stack's API in Docker |
+| 8.7 | Hosted CI and independent review | Open   | Workflows pass actionlint; nothing ran on GitHub                                                                                                  |
+
+Commits: fullstack-starter `caec7ed`…`fbdfc47`; nextjs-starter `6f8c071` (build root when nested, failing-first test; validate 205 Vitest and 82 script tests, coverage 95.39%/90%); create-tamson-app `eb4acf4`. Three defects found by the generations were fixed with failing-first tests (see the verification record).
+
+Open:
+
+- **Not verified:** iOS simulator and Android emulator builds of the composed mobile app, and mobile sign-in through the app UI. The local Android SDK lacks platform 37; no SDK packages or Maestro were installed.
+- **Pins are local:** the pinned starter commits, including nextjs-starter `6f8c071`, are not pushed, so generation needs `TAMSON_STARTERS_SOURCE` with local clones.
+- **Release gates unchanged:** G-NX1, hosted CI, native builds, Maestro, signing and device verification apply to the full stack too.
+- **Dependabot (engineering-standards):** a newly reported low-severity alert is recorded as pending investigation; it was not examined or remediated in Phase 8.

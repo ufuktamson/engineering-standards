@@ -33,3 +33,4 @@ exception applies. Keep following ADR-0007 for server generation and the vendore
 | [0014](0014-react-native-eslint-config-without-eslint-config-expo.md)                      | React Native ESLint configuration without `eslint-config-expo`               | Accepted                     |
 | [0015](0015-nextjs-eslint-config-without-eslint-config-next.md)                            | Next.js ESLint configuration without `eslint-config-next`                    | Proposed                     |
 | [0016](0016-shared-auth-password-minimum.md)                                               | Shared minimum for new passwords                                             | Accepted                     |
+| [0017](0017-fullstack-starter-composes-pinned-starters.md)                                 | The full-stack starter composes pinned starter commits                       | Accepted                     |
