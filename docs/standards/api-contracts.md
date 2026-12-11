@@ -41,6 +41,11 @@ Sign-out uses `POST` because it carries a refresh token in the body; `DELETE` wi
 
 `registerUser` may be disabled per project (invite-only systems); clients hide registration when it returns `404`.
 
+Reference contract 2.0 requires passwords of 12–128 characters for registration and new passwords,
+including password changes. Existing-account sign-in accepts the existing 1–128 character input.
+Password policy failures return `422 VALIDATION_ERROR` with structured field errors. Both clients
+translate the known field and error codes. See [ADR-0016](../adr/0016-shared-auth-password-minimum.md).
+
 ### Server behavior
 
 - **Atomic rotation:** refresh validates and rotates in one database transaction with a conditional update (token hash matches, not rotated, not revoked, not expired). Of several concurrent requests with the same token, exactly one succeeds.

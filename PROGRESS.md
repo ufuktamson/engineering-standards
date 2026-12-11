@@ -11,7 +11,7 @@ Last updated: 2026-12-11
 | 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                    |
 | 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7) |
 | 2     | Next.js starter                              | **Independent review remediated locally**. ADR-0015 accepted. Release gate G-NX1 open.                                            |
-| 3     | NestJS starter                               | **Implemented locally; independent review pending**. Hosted CI not run                                                            |
+| 3     | NestJS starter                               | **Independent review remediated locally**. Hosted CI remains open.                                                                |
 | 4     | Integration and quality                      | Not started; backlog recorded below                                                                                               |
 | 5     | GitHub public release of the three starters  | Not started                                                                                                                       |
 | 6     | `create-tamson-app` CLI development          | Not started                                                                                                                       |
@@ -59,7 +59,7 @@ All findings were closed in documentation. "Runtime verification" lists what onl
 | P7  | Maestro CLI: **deferred by the owner**; blocks 1.9 end-to-end runs and the 1.7 deep-link checks                                                          | Phase 1 verification   | Owner                     |
 | O1  | **Done**: Prisma 7.10.1 selected ([ADR-0008](docs/adr/0008-prisma-stable-releases-only.md) Phase 3 note)                                                 | Phase 3 start          | Agent, with evidence      |
 | O2  | **Done**: Vitest selected ([ADR-0009](docs/adr/0009-nestjs-12-esm-and-test-runner.md) Phase 3 note)                                                      | Phase 3 start          | Agent, with evidence      |
-| O3  | Evaluate first-party `@nestjs/authentication` / `@nestjs/authorization` against the approved custom JWT module                                           | Phase 3                | Owner decides             |
+| O3  | **Done**: owner retained the tested custom JWT and session module                                                                                        | Phase 3                | Owner decision recorded   |
 | O4  | npm name `create-tamson-app` availability                                                                                                                | Phase 7                | Agent, before publication |
 
 The owner accepted [ADR-0013](docs/adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md)
@@ -153,20 +153,20 @@ Repository: `nestjs-starter` (local only, no remote; 15 local commits `9bcef15`�
 Evidence with real output: `nestjs-starter/docs/verification.md`. Versions and advisories:
 [compatibility baseline](docs/compatibility/2026-12-baseline.md#phase-3-verification-2026-12-11).
 
-| #    | Milestone                      | Status                          | Evidence summary                                                                                                                                                                                 |
-| ---- | ------------------------------ | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 3.1  | Kickoff verification and spike | PASS                            | Prisma 7.10.1 (8.0 is RC only), PostgreSQL 18.7, Node 26.15.0, TypeScript 6.0.3; A-NS1 false, Vitest selected (ADR-0008, ADR-0009 notes)                                                         |
-| 3.2  | Bootstrap and toolchain        | PASS                            | ESM, strict TypeScript, SWC build, ESLint `strictTypeChecked` with an enforced module-boundary rule, Prettier, Knip; `npm ci` without forced flags or peer warnings; `npm run validate`          |
-| 3.3  | Core platform                  | PASS                            | Typed configuration that fails fast, pino redaction and request IDs, Problem Details (422, 404, 413, 429 with `Retry-After`), Helmet, CORS, throttling, `/v1`, liveness and readiness, shutdown  |
-| 3.4  | Database, migrations and seeds | PASS                            | `migrate deploy` and seeding twice against PostgreSQL 18.7 in both profiles; seeds refused in production                                                                                         |
-| 3.5  | Optional `users`               | PASS                            | argon2id, 12–128 characters plus a common-password list; 10 concurrent registrations of one email give one `201` and `409 EMAIL_TAKEN` for the rest                                              |
-| 3.6  | Optional `auth`                | PASS                            | Real PostgreSQL: 25 parallel refreshes give exactly one success; grace `SUPERSEDED`; `REUSED` revokes the family; sign-out race; account isolation; password change; contract compatibility test |
-| 3.7  | Optional `rbac`                | PASS                            | Deny by default, `403 FORBIDDEN`, role assignment reaching tokens, concurrent role replacement (advisory lock), deactivation revoking sessions                                                   |
-| 3.8  | Optional integrations          | PASS                            | Cache and an atomic rate-limit store shared across two app instances through real Redis; a BullMQ report completes; HTTP, Express and database spans reach a local OTLP receiver                 |
-| 3.9  | Initialization and profiles    | PASS                            | Fresh minimal init ("Acme Inventory API", all modules removed) and fresh full init ("Orbit Field API"): validate, migrate, seed twice, coverage, e2e, Docker Compose, no residue                 |
-| 3.10 | Tests                          | PASS                            | Full: 89 tests, 87.22% branches, 94.45% lines, 5 e2e. Minimal: thresholds met (see verification record). No mocked repositories                                                                  |
-| 3.11 | Docker and Compose             | PASS                            | Non-root, read-only image with `HEALTHCHECK`; `migrate` before `api`; journey 14/14 incl. 10 parallel refreshes (one `200`, nine `SUPERSEDED`); `docker compose stop` exits 0                    |
-| 3.12 | CI, Renovate, docs, review     | PASS locally; hosted CI not run | actionlint and `renovate-config-validator --strict` pass; Gitleaks (history), `npm audit --omit=dev --audit-level=high`, signatures; README, AGENTS.md, architecture, ledger, module docs, ADRs  |
+| #    | Milestone                      | Status                               | Evidence summary                                                                                                                                                                                 |
+| ---- | ------------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 3.1  | Kickoff verification and spike | PASS                                 | Prisma 7.10.1 (8.0 is RC only), PostgreSQL 18.7, Node 26.15.0, TypeScript 6.0.3; A-NS1 false, Vitest selected (ADR-0008, ADR-0009 notes)                                                         |
+| 3.2  | Bootstrap and toolchain        | PASS                                 | ESM, strict TypeScript, SWC build, ESLint `strictTypeChecked` with an enforced module-boundary rule, Prettier, Knip; `npm ci` without forced flags or peer warnings; `npm run validate`          |
+| 3.3  | Core platform                  | PASS                                 | Typed configuration that fails fast, pino redaction and request IDs, Problem Details (422, 404, 413, 429 with `Retry-After`), Helmet, CORS, throttling, `/v1`, liveness and readiness, shutdown  |
+| 3.4  | Database, migrations and seeds | PASS                                 | `migrate deploy` and seeding twice against PostgreSQL 18.7 in both profiles; seeds refused in production                                                                                         |
+| 3.5  | Optional `users`               | PASS                                 | argon2id, 12–128 characters plus a common-password list; 10 concurrent registrations of one email give one `201` and `409 EMAIL_TAKEN` for the rest                                              |
+| 3.6  | Optional `auth`                | PASS                                 | Real PostgreSQL: 25 parallel refreshes give exactly one success; grace `SUPERSEDED`; `REUSED` revokes the family; sign-out race; account isolation; password change; contract compatibility test |
+| 3.7  | Optional `rbac`                | PASS                                 | Deny by default, `403 FORBIDDEN`, role assignment reaching tokens, concurrent role replacement (advisory lock), deactivation revoking sessions                                                   |
+| 3.8  | Optional integrations          | PASS                                 | Cache and an atomic rate-limit store shared across two app instances through real Redis; a BullMQ report completes; HTTP, Express and database spans reach a local OTLP receiver                 |
+| 3.9  | Initialization and profiles    | PASS                                 | Fresh minimal init ("Acme Inventory API", all modules removed) and fresh full init ("Orbit Field API"): validate, migrate, seed twice, coverage, e2e, Docker Compose, no residue                 |
+| 3.10 | Tests                          | PASS                                 | Full: 89 tests, 87.22% branches, 94.45% lines, 5 e2e. Minimal: thresholds met (see verification record). No mocked repositories                                                                  |
+| 3.11 | Docker and Compose             | PASS                                 | Non-root, read-only image with `HEALTHCHECK`; `migrate` before `api`; journey 14/14 incl. 10 parallel refreshes (one `200`, nine `SUPERSEDED`); `docker compose stop` exits 0                    |
+| 3.12 | CI, Renovate, docs, review     | PASS locally; hosted CI remains open | actionlint and `renovate-config-validator --strict` pass; Gitleaks (history), `npm audit --omit=dev --audit-level=high`, signatures; README, AGENTS.md, architecture, ledger, module docs, ADRs  |
 
 Defects found by the Phase 3 checks and fixed with failing-first tests:
 
@@ -177,25 +177,51 @@ Defects found by the Phase 3 checks and fixed with failing-first tests:
 
 Open items, not failures:
 
-- **O3:** first-party `@nestjs/authentication` remains the owner's decision.
 - **Hosted CI:** the GitHub Actions workflow has not been run.
-- **Image size:** about 1.05 GB because npm installs the Prisma CLI as an optional peer.
 - **Advisory override:** the `effect` override is removed when Prisma ships a fixed release.
-- **Independent review:** the Phase 3 independent review has not been done.
+
+### Phase 3 independent review remediation
+
+The review of NestJS `4b0be57` returned **NO-GO** with one HIGH, four MEDIUM and four LOW
+findings. The remediation uses a PostgreSQL lock order of user, session family, then token.
+Session creation rechecks the verified credential. Password changes and deactivation commit
+with family revocation. Deterministic PostgreSQL regressions cover sign-in paused after
+verification and a rollback when family revocation fails.
+
+[ADR-0016](docs/adr/0016-shared-auth-password-minimum.md) synchronizes reference auth 2.0 across
+the three starters. Registration and password changes require 12 characters. The clients
+translate server-side validation while preserving existing-account sign-in.
+
+The remediation also covers cache invalidation, queue outage recovery and report ownership,
+initialization safety, Compose defaults, JWT claims and OpenAPI responses. See
+`nestjs-starter/docs/verification.md` for current results and the earlier full and minimal
+evidence. The owner retained Prisma 7.10.1, the scoped `effect` override, Vitest/SWC, the
+documented moderate advisory exceptions, and the custom session module (O3).
+
+Current validation passed 48 NestJS unit tests, 26 script tests, 109 service-backed coverage
+tests and five E2E tests. The React Native and Next.js auth suites passed 77 and 84 tests.
+Compose rendering verified the safe defaults and explicit overrides. Fresh minimal-profile
+evidence is recorded separately in the starter.
+
+**Phase 4 readiness** is confirmed for local integration. Phase 4 has not started. The public
+release gates remain open.
 
 ## Phase 4 backlog
 
-| ID   | Source                | Item                                                                                                     |
-| ---- | --------------------- | -------------------------------------------------------------------------------------------------------- |
-| B4-1 | Phase 2 security, LOW | Clear stale credential cookies and harden the authenticated-session selector in `nextjs-starter`         |
-| B4-2 | Phase 2 security, LOW | Document what happens when a winning refresh response is lost in transit (client retry and grace window) |
-| B4-3 | Phase 2 security, LOW | Review the retry timing of concurrent tabs that refresh at the same time                                 |
-| B4-4 | Phase 2 security, LOW | Correct the status of the superseded `nextjs-starter` ADR-0003                                           |
-| B4-5 | Phase 3               | Run the web and mobile starters against the real NestJS `auth` module instead of their stubs             |
+| ID   | Source                 | Item                                                                                                     |
+| ---- | ---------------------- | -------------------------------------------------------------------------------------------------------- |
+| B4-1 | Phase 2 security, LOW  | Clear stale credential cookies and harden the authenticated-session selector in `nextjs-starter`         |
+| B4-2 | Phase 2 security, LOW  | Document what happens when a winning refresh response is lost in transit (client retry and grace window) |
+| B4-3 | Phase 2 security, LOW  | Review the retry timing of concurrent tabs that refresh at the same time                                 |
+| B4-4 | Phase 2 security, LOW  | Correct the status of the superseded `nextjs-starter` ADR-0003                                           |
+| B4-5 | Phase 3                | Run the web and mobile starters against the real NestJS `auth` module instead of their stubs             |
+| B4-6 | Phase 3 review, MEDIUM | Review equivalent intervening HEAD and working-tree risks in the React Native and Next.js initializers   |
+| B4-7 | Phase 3 owner decision | Measure and reduce the NestJS runtime image footprint while preserving the migration target              |
 
 Still open and unchanged:
 
 - **G-NX1:** a Next.js release gate, open until the December 15 patch is adopted and verified.
 - **React Native (P4, P7):** Android builds, Android release signing and Maestro runs remain deferred.
+- **Hosted CI and client integration:** GitHub-hosted workflow evidence and running both clients against the NestJS API remain release gates.
 
 The Phase 0–10 roadmap is unchanged, and Phase 4 has not started.

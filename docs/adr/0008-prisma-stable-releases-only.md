@@ -31,3 +31,9 @@ The Phase 3 specification depends on this selection.
 - **Client:** the ESM `prisma-client` generator with the `@prisma/adapter-pg` driver adapter. The schema is split per owning module (`prisma/schema/*.prisma`), so initialization can remove a module's models and regenerate one baseline migration.
 - **Advisory override:** `@prisma/config` 7.10.1 pins `effect` 3.20.0, which is affected by GHSA-7589-6fvf-x4pw (high). The starter overrides it to 3.22.6, the patched release on the same major line, for `@prisma/config` only. The CLI commands the starter uses and the Docker `migrate` image were verified with the override. The override is removed when a stable Prisma release depends on a fixed `effect`.
 - Evidence: `nestjs-starter/docs/verification.md` and the [compatibility baseline](../compatibility/2026-12-baseline.md#phase-3-verification-2026-12-11).
+
+## Phase 3 review decision
+
+Retain Prisma 7.10.1 and the narrowly scoped `@prisma/config` override to `effect@3.22.6`.
+Remove the override when a compatible stable Prisma version fixes its dependency. The accepted
+moderate advisory exceptions remain recorded in the NestJS dependency ledger.
