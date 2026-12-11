@@ -85,7 +85,9 @@ const liveEnv = {
   AUTH_LIVE_API_URL: apiUrl,
   LIVE_ACCESS_TOKEN_TTL_SECONDS: ttlSeconds,
   LIVE_API_STOP_COMMAND: JSON.stringify(composeCommand('stop', 'api')),
-  LIVE_API_START_COMMAND: JSON.stringify(composeCommand('up', '--detach', '--wait', 'api')),
+  LIVE_API_START_COMMAND: JSON.stringify(
+    composeCommand('up', '--detach', '--wait', 'api'),
+  ),
 };
 
 const results = [];
@@ -150,7 +152,9 @@ try {
   console.error(error instanceof Error ? error.message : error);
 } finally {
   if (keep) {
-    console.log(`\n[integration] Kept: ${composeCommand('down', '--volumes').map(shellQuote).join(' ')}`);
+    console.log(
+      `\n[integration] Kept: ${composeCommand('down', '--volumes').map(shellQuote).join(' ')}`,
+    );
   } else {
     spawnSync('docker', [...compose, 'down', '--volumes'], { stdio: 'ignore' });
     rmSync(scratch, { recursive: true, force: true });
