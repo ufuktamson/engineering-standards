@@ -33,3 +33,18 @@ added. `react-native-starter` implements this in its ADR-0005.
 Contract changes require a manual edit to the types; the contract test turns a missed edit into a
 failing test. Re-check `npm view openapi-typescript peerDependencies` on every Renovate run; when it
 accepts TypeScript 6, supersede this ADR and switch back to generated types.
+
+## Phase 4 note (2026-12-11)
+
+Re-evaluated as the Phase 4 brief required (`npm view`, 2026-12-11). The decision stands:
+
+- `openapi-typescript` 7.13.0 is still `latest` and still declares `typescript ^5.x`.
+- `@hey-api/openapi-ts` 0.99.0 accepts TypeScript 6, but it is pre-1.0, so a minor release can
+  break the output.
+- `orval` 8.52.0 is stable, but it generates complete clients. Those would replace the starters'
+  HTTP layers (the Next.js server fetch, React Native's Axios hooks), and the API would not be
+  redesigned for it.
+
+The contract is byte-identical in the three starters (SHA-256 `dd61b46c…092a7e`). The contract
+tests and NestJS's `openapi:check` drift gate pass. Both clients ran against the real API
+([Phase 4 specification](../phases/phase-4-integration-and-quality.md#42-contract-compatibility)).

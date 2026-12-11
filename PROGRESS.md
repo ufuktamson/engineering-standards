@@ -12,7 +12,7 @@ Last updated: 2026-12-11
 | 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds, Android release signing and Maestro runs are deferred (P4, P7) |
 | 2     | Next.js starter                              | **Independent review remediated locally**. ADR-0015 accepted. Release gate G-NX1 open.                                            |
 | 3     | NestJS starter                               | **Independent review remediated locally**. Hosted CI remains open.                                                                |
-| 4     | Integration and quality                      | Not started; backlog recorded below                                                                                               |
+| 4     | Integration and quality                      | **Complete locally**: clients pass against the real NestJS API; backlog closed. G-NX1, P4/P7 and hosted CI remain release gates   |
 | 5     | GitHub public release of the three starters  | Not started                                                                                                                       |
 | 6     | `create-tamson-app` CLI development          | Not started                                                                                                                       |
 | 7     | npm publication                              | Not started; package name availability not yet checked                                                                            |
@@ -206,22 +206,40 @@ evidence is recorded separately in the starter.
 **Phase 4 readiness** is confirmed for local integration. Phase 4 has not started. The public
 release gates remain open.
 
-## Phase 4 backlog
+## Phase 4 milestones
 
-| ID   | Source                 | Item                                                                                                     |
-| ---- | ---------------------- | -------------------------------------------------------------------------------------------------------- |
-| B4-1 | Phase 2 security, LOW  | Clear stale credential cookies and harden the authenticated-session selector in `nextjs-starter`         |
-| B4-2 | Phase 2 security, LOW  | Document what happens when a winning refresh response is lost in transit (client retry and grace window) |
-| B4-3 | Phase 2 security, LOW  | Review the retry timing of concurrent tabs that refresh at the same time                                 |
-| B4-4 | Phase 2 security, LOW  | Correct the status of the superseded `nextjs-starter` ADR-0003                                           |
-| B4-5 | Phase 3                | Run the web and mobile starters against the real NestJS `auth` module instead of their stubs             |
-| B4-6 | Phase 3 review, MEDIUM | Review equivalent intervening HEAD and working-tree risks in the React Native and Next.js initializers   |
-| B4-7 | Phase 3 owner decision | Measure and reduce the NestJS runtime image footprint while preserving the migration target              |
+Owner's Phase 4 brief, executed 2026-12-11. [Specification and evidence](docs/phases/phase-4-integration-and-quality.md); procedure: [cross-starter integration](docs/process/cross-starter-integration.md).
 
-Still open and unchanged:
+| #   | Milestone                  | Status                  | Evidence summary                                                                                                                                                                                                                                          |
+| --- | -------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4.1 | Cross-starter integration  | PASS                    | `scripts/integration/auth-integration.mjs`: Next.js live journeys 6/6 + 1/1, React Native live client 8/8 against NestJS in Compose; one product defect found and fixed                                                                                   |
+| 4.2 | Contract compatibility     | PASS                    | Contract 2.0.0 byte-identical in the three starters (SHA-256 `dd61b46c…`); NestJS drift gate; generated types re-evaluated and not adopted ([ADR-0013](docs/adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md) note) |
+| 4.3 | Backlog B4-1 to B4-8       | Closed                  | See the closure matrix below                                                                                                                                                                                                                              |
+| 4.4 | NestJS image (B4-7)        | PASS                    | Runtime 1,047.7 → 713.0 MB (−32%), `migrate` 1,619.8 → 1,120.0 MB (−31%); migrations, runtime hardening and OTLP export verified                                                                                                                          |
+| 4.5 | Consistency audit          | PASS after one fix      | TypeScript range aligned to `~6.0.3`; NestJS `.nvmrc` variance accepted; actionlint clean on five workflows                                                                                                                                               |
+| 4.6 | Feature-extension exercise | PASS after one docs fix | One small feature per starter in disposable clones, all gates green; the React Native typed-translation step was undocumented, now in `AGENTS.md`; not a cold-start agent evaluation                                                                      |
+| 4.7 | Validation                 | PASS locally            | React Native 150 + 94; Next.js 204 + 60, e2e 58/58; NestJS 48 + 26, coverage 110, e2e 5; Gitleaks clean                                                                                                                                                   |
 
-- **G-NX1:** a Next.js release gate, open until the December 15 patch is adopted and verified.
-- **React Native (P4, P7):** Android builds, Android release signing and Maestro runs remain deferred.
-- **Hosted CI and client integration:** GitHub-hosted workflow evidence and running both clients against the NestJS API remain release gates.
+### Backlog closure
 
-The Phase 0–10 roadmap is unchanged, and Phase 4 has not started.
+| ID   | Item                                                             | Status                                                                                    |
+| ---- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| B4-1 | Next.js stale credentials and selector                           | Closed: HMAC-authenticated selector; inactive cookies expired (`nextjs-starter` ADR-0009) |
+| B4-2 | Lost winning refresh response                                    | Closed: documented in the Next.js auth module                                             |
+| B4-3 | Concurrent-tab retry timing                                      | Closed: one extra follow-up for a tab lagging behind this process's rotation              |
+| B4-4 | `nextjs-starter` ADR-0003 status                                 | Closed: superseded by ADR-0008                                                            |
+| B4-5 | Clients against the real NestJS API                              | Closed (4.1)                                                                              |
+| B4-6 | Initializer HEAD and working-tree safety (React Native, Next.js) | Closed: verified HEAD staged and re-verified before applying                              |
+| B4-7 | NestJS runtime image footprint                                   | Closed (4.4)                                                                              |
+| B4-8 | PostgreSQL in-transaction sign-in race probe                     | Closed: regression test, fails without the row lock                                       |
+| new  | Global API rate limits behind Next.js                            | Closed: opt-in `AUTH_FORWARD_CLIENT_ADDRESS` plus NestJS `TRUST_PROXY` guidance           |
+
+O3 remains resolved: the custom NestJS auth module and the 15-minute access-token lifetime are retained.
+
+### Release gates (open)
+
+- **G-NX1:** open until the announced 2026-12-15 Next.js security release is available, adopted and verified. `latest` is 16.5.1 on 2026-12-11.
+- **React Native (P4, P7):** Android builds, APK and AAB signing, Maestro, native deep links and device visual checks remain deferred; no Android SDK or Maestro was installed.
+- **Hosted CI:** GitHub-hosted workflow runs remain unverified; the workflows pass actionlint locally.
+
+**Phase 5 readiness:** the Phase 4 exit criteria are met locally. Phase 5 has not started and needs the owner's go-ahead; publication stays blocked by G-NX1 and requires hosted CI evidence. The Phase 0–10 roadmap is unchanged.

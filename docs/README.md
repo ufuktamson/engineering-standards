@@ -32,12 +32,14 @@ Each topic has exactly one owning document. Link to the owner instead of restati
 | [development-workflow.md](process/development-workflow.md)                 | Discovery, feature workflow, Git checkpoints, stop-and-ask, agent boundaries, Definition of Done |
 | [project-initialization.md](process/project-initialization.md)             | Initialization lifecycle, recovery, profiles, app identity rules, signing and accounts           |
 | [independent-review-checklist.md](process/independent-review-checklist.md) | Independent review procedure and checklist                                                       |
+| [cross-starter-integration.md](process/cross-starter-integration.md)       | Running the client starters against the real NestJS API                                          |
 
 ## Decisions, evidence and plans
 
 - [adr/](adr/README.md): Architecture Decision Records, including the [approved technology baseline](adr/0002-approved-technology-baseline.md).
 - [compatibility/2026-12-baseline.md](compatibility/2026-12-baseline.md): verified versions, local environment and advisories.
 - [phases/phase-1-react-native-starter.md](phases/phase-1-react-native-starter.md): Phase 1 implementation specification.
+- [phases/phase-4-integration-and-quality.md](phases/phase-4-integration-and-quality.md): Phase 4 scope, integration results and backlog closure.
 - [ROADMAP.md](../ROADMAP.md) and [PROGRESS.md](../PROGRESS.md): plan and status.
 
 ## Templates

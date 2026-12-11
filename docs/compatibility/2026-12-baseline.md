@@ -245,6 +245,15 @@ Evidence: `nestjs-starter` `docs/verification.md` (local only).
   - npm installs `@prisma/client`'s optional peers (`prisma`, `typescript`) even with `--omit=dev` or `--omit=peer`, so the runtime image is about 1.05 GB.
   - The Prisma CLI must find OpenSSL and fetch its schema engine at image build time; a read-only container cannot download it later.
 
+## Phase 4 re-check (2026-12-11)
+
+| Item                     | Result                                                                                                                                                                                                                                           | Source         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
+| `next` (G-NX1)           | `latest` 16.5.1, `canary` 16.6.0-canary.12; no 16.5.x security release yet, so G-NX1 stays open                                                                                                                                                  | V-npm          |
+| TypeScript               | All three starters now declare `~6.0.3`, as [ADR-0004](../adr/0004-typescript-6-0-until-ecosystem-supports-7.md) requires; 6.0.3 is installed                                                                                                    | V-npm, V-local |
+| Contract type generators | `openapi-typescript` 7.13.0 (`typescript ^5.x`), `@hey-api/openapi-ts` 0.99.0, `orval` 8.52.0: none adopted ([ADR-0013 note](../adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md#phase-4-note-2026-12-11)) | V-npm          |
+| Integration runtime      | Docker 29.8.2, PostgreSQL 18.7, Redis 8.8.6, Chrome; NestJS runtime image 713.0 MB (was 1,047.7 MB)                                                                                                                                              | V-local        |
+
 ## Local development environment (V-local, 2026-12-10)
 
 Initial workspace inventory before Phase 1. Later verification used Node 26.15.0 and npm
