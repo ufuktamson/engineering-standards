@@ -281,19 +281,22 @@ O3 remains resolved: the custom NestJS auth module and the 15-minute access-toke
 
 Owner's Phase 6 brief. [Specification and evidence](docs/phases/phase-6-create-tamson-app.md). The new local repository `create-tamson-app` has no remote and is not published.
 
-| #   | Milestone                        | Status                  | Evidence summary                                                                                                                   |
-| --- | -------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| 6.1 | CLI implementation               | Done                    | TypeScript, no runtime dependencies; each starter's own `npm run init` does the work (ADR-0011); create-tamson-app ADR-0001        |
-| 6.2 | Tests, CI and documentation      | Done; hosted CI pending | `npm run validate`: 78 tests, 98.54% of lines and 91% of branches; actionlint clean; README, AGENTS.md, architecture, verification |
-| 6.3 | Real generation on macOS         | PASS                    | Six starter and profile combinations; GitHub over HTTPS; interactive; dry run; invalid input with cleanup                          |
-| 6.4 | Real generation on Linux         | PASS (local container)  | Six combinations in `node:26.15.0-bookworm-slim` (aarch64), same commits as macOS                                                  |
-| 6.5 | Starter defects found by the CLI | Fixed                   | Next.js `d9ed193`, `7c10885`, `a7e8c18`; NestJS `538fc39`, `ec5073e`; each with a script test that failed first                    |
-| 6.6 | Module selection matrix (B6-1)   | PASS                    | NestJS 24/24, Next.js 64/64, React Native 2/2; affected custom selections generated through the CLI                                |
+| #   | Milestone                        | Status                          | Evidence summary                                                                                                                        |
+| --- | -------------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 6.1 | CLI implementation               | Done                            | TypeScript, no runtime dependencies; each starter's own `npm run init` does the work (ADR-0011); create-tamson-app ADR-0001             |
+| 6.2 | Tests, CI and documentation      | Done; hosted CI pending         | `npm run validate`: 78 tests, 98.54% of lines and 91% of branches; actionlint clean; README, AGENTS.md, architecture, verification      |
+| 6.3 | Real generation on macOS         | PASS                            | Six starter and profile combinations; GitHub over HTTPS; interactive; dry run; invalid input with cleanup                               |
+| 6.4 | Real generation on Linux         | PASS (local container)          | Six combinations in `node:26.15.0-bookworm-slim` (aarch64), same commits as macOS                                                       |
+| 6.5 | Starter defects found by the CLI | Fixed                           | Next.js `d9ed193`, `7c10885`, `a7e8c18`; NestJS `538fc39`, `ec5073e`; each with a script test that failed first                         |
+| 6.6 | Module selection matrix (B6-1)   | PASS                            | NestJS 24/24, Next.js 64/64, React Native 2/2; affected custom selections generated through the CLI                                     |
+| 6.7 | Developer experience             | Done locally; hosted CI pending | Guided init with profiles and derived identifiers; `npm run setup` and pre-run checks; five fresh CLI generations and their Quick Start |
 
 ### Open after Phase 6
 
 - **B6-1 (closed 2026-12-11):** each starter has a setup-only `npm run check:modules` that stages every selection satisfying `dependsOn` and runs the static gates, script tests and residue check. NestJS: 24 of 24 (7 before). Next.js: 64 of 64 with and without Turkish, also with Vitest. React Native: 2 of 2. Fixes: NestJS `1ec5024` and `fe948df`, Next.js `ae5bb53`, React Native `1b51b0b`. They are module markers only; no Knip configuration changed. Invalid selections are rejected at step 1 with the fix. Six affected custom selections and an invalid one were generated end to end through the CLI. Evidence: create-tamson-app `docs/verification.md`.
 
+- **Developer experience (2026-12-11):** interactive init in every starter uses arrow-key menus with immediate validation and Recommended, Full, Minimal and Custom profiles; package names, database names, cookie prefixes, slugs, schemes and app IDs (from the organization's domain) are derived, also for config files, while the copyright holder is never suggested. `npm run setup` creates the local env file with generated secrets and free ports (NestJS on 4000 beside Next.js on 3000), and `prestart:dev`, `predev`, `preios` and `preandroid` check Node.js, ports, the JWT secret, Xcode, CocoaPods, JDK 17 and the Android SDK, naming each fix. Commits: NestJS `55a6efa`, `c84e717`; Next.js `352c7f5`, `ab31059`; React Native `1480653`, `cc38801`; CLI `014697e`, `6099c9e`. Matrices 24/24, 64/64, 2/2; five fresh CLI generations and their Quick Start passed (evidence: create-tamson-app `docs/verification.md`). No workflow file changed.
+- **Codex CI changes (local, not run on GitHub):** React Native `4b09d7e` (Maestro scrolling and failure reports) and `36ddf1f` (no repeated full Android validation); CLI `b90fb41` (shared setup across generation profiles). Their hosted verification is pending.
 - **Hosted CI** for the CLI and the starters' `check:modules` steps is unverified; the account's Actions minutes were used up (owner, 2026-12-11). Its generation matrix needs a read-only `STARTERS_READ_TOKEN` secret while the starters are private.
 - **Release tags:** none exist yet. The default version (the latest `vX.Y.Z` tag) is verified with fixture repositories only.
 - **Starter fixes are local:** the starter fixes above are not pushed.
