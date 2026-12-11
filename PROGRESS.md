@@ -14,7 +14,7 @@ Last updated: 2026-12-11
 | 3     | NestJS starter                               | **Independent review remediated locally**. Hosted CI remains open.                                                                |
 | 4     | Integration and quality                      | **Complete locally**: clients pass against the real NestJS API; backlog closed. G-NX1, P4/P7 and hosted CI remain release gates   |
 | 5     | GitHub public release of the three starters  | **Private preparation in progress**. Four histories pushed; hosted verification and public release gates remain open              |
-| 6     | `create-tamson-app` CLI development          | Not started                                                                                                                       |
+| 6     | `create-tamson-app` CLI development          | **Complete locally**: CLI generates all three starters (minimal, full) on macOS and Linux; B6-1 and hosted CI remain open         |
 | 7     | npm publication                              | Not started; package name availability not yet checked                                                                            |
 | 8     | Full-stack starter                           | Not started                                                                                                                       |
 | 9     | Agent platform integration                   | Not started; no private agent platform is accessed before this phase                                                              |
@@ -276,3 +276,30 @@ O3 remains resolved: the custom NestJS auth module and the 15-minute access-toke
 - All repositories remain private. G-NX1 remains open until the published December 15 Next.js
   patch is adopted and verified. Native verification, hosted CI, and the public release criteria
   still apply. The Phase 0–10 roadmap is unchanged.
+
+## Phase 6 milestones (2026-12-11)
+
+Owner's Phase 6 brief. [Specification and evidence](docs/phases/phase-6-create-tamson-app.md). The new local repository `create-tamson-app` has no remote and is not published.
+
+| #   | Milestone                        | Status                  | Evidence summary                                                                                                                   |
+| --- | -------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 6.1 | CLI implementation               | Done                    | TypeScript, no runtime dependencies; each starter's own `npm run init` does the work (ADR-0011); create-tamson-app ADR-0001        |
+| 6.2 | Tests, CI and documentation      | Done; hosted CI pending | `npm run validate`: 78 tests, 98.54% of lines and 91% of branches; actionlint clean; README, AGENTS.md, architecture, verification |
+| 6.3 | Real generation on macOS         | PASS                    | Six starter and profile combinations; GitHub over HTTPS; interactive; dry run; invalid input with cleanup                          |
+| 6.4 | Real generation on Linux         | PASS (local container)  | Six combinations in `node:26.15.0-bookworm-slim` (aarch64), same commits as macOS                                                  |
+| 6.5 | Starter defects found by the CLI | Fixed                   | Next.js `d9ed193`, `7c10885`, `a7e8c18`; NestJS `538fc39`, `ec5073e`; each with a script test that failed first                    |
+
+### Open after Phase 6
+
+- **B6-1:** some custom NestJS module selections fail the starter's staged checks:
+  - without `queue`: Knip;
+  - without `redis` and `queue`: the residue check;
+  - without `auth` and `rbac`: Knip.
+
+  The CLI fails safely. A general fix needs an owner decision on how Knip treats module public APIs. Other custom selections are unverified.
+
+- **Hosted CI** for the CLI is unverified. Its generation matrix needs a read-only `STARTERS_READ_TOKEN` secret while the starters are private.
+- **Release tags:** none exist yet. The default version (the latest `vX.Y.Z` tag) is verified with fixture repositories only.
+- **Starter fixes are local:** the starter fixes above are not pushed.
+- **Phase 7:** the npm name `create-tamson-app` is still unchecked (O4).
+- **Release gates:** G-NX1, React Native P4/P7 (Android builds, signing, Maestro, deep links, device visuals) and the hosted CI gates remain open.

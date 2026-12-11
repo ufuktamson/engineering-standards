@@ -40,6 +40,7 @@ Each topic has exactly one owning document. Link to the owner instead of restati
 - [compatibility/2026-12-baseline.md](compatibility/2026-12-baseline.md): verified versions, local environment and advisories.
 - [phases/phase-1-react-native-starter.md](phases/phase-1-react-native-starter.md): Phase 1 implementation specification.
 - [phases/phase-4-integration-and-quality.md](phases/phase-4-integration-and-quality.md): Phase 4 scope, integration results and backlog closure.
+- [phases/phase-6-create-tamson-app.md](phases/phase-6-create-tamson-app.md): Phase 6 CLI scope, generation evidence and open items.
 - [ROADMAP.md](../ROADMAP.md) and [PROGRESS.md](../PROGRESS.md): plan and status.
 
 ## Templates
