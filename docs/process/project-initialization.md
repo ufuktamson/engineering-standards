@@ -17,7 +17,7 @@ How a new project is generated from a starter, given its identity, configured, a
 | 7. Apply and mark complete           | Replace the project's tracked files with the staged result, carry over ignored local-only files (for example `android/local.properties`, `ios/.xcode.env.local`, `.env`), run `npm ci`, then write `.starter-kit.json` as the completion marker                                                                                                                                    | Working tree                                       | See [recovery](#recovery-and-retry)                                                  |
 | 8. Remove setup-only files           | Delete the init script and its tests, the native drift check script and CI job, template-only README sections and the `init` npm script; run `npm run lint` and `npm run typecheck` as a final check; print next steps                                                                                                                                                             | Working tree                                       | Completion is already recorded; the report names any leftover file to delete by hand |
 
-The script never commits, pushes, contacts hosted services, writes credentials, or runs `git reset`, `git clean` or `git checkout` on the user's files.
+After a successful initialization, the starter creates its ignored local environment file if absent. Next.js and NestJS generate local development secrets with owner-only file permissions. The script never adds secrets to tracked files, commits, pushes, or runs `git reset`, `git clean` or `git checkout` on the user's files.
 
 ### Recovery and retry
 
