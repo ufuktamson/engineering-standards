@@ -448,10 +448,11 @@ from `main`).
 - **Versioning:** per [ADR-0012](docs/adr/0012-release-strategy.md), starter manifests stay
   `0.0.0-development` and the Git tag is the release version. `fullstack-starter` (`0.1.0`) and
   `create-tamson-app` (`0.1.0`) carry their version in `package.json`. The first stable tag in
-  every repository is `v0.1.0`, an annotated tag on the release preparation commit after its
-  push run passes. No tags exist yet. The full-stack pins (`2c28ff4`, `5cf49b0`, `37b6764`) are
-  ancestors of the tagged app starter commits; the app starters changed only documentation and
-  workflows since then.
+  every repository is `v0.1.0`, an annotated tag on the release commit listed under
+  [Final hosted CI](#final-hosted-ci-of-the-release-commits-2026-12-12). No tags exist yet. The
+  full-stack pins are NestJS `2c28ff4`, Next.js `5cf49b0` and React Native `6a04ea3`. The React
+  Native pin equals its release commit. The other two are ancestors of their release commits,
+  which changed only documentation, workflows and (Next.js) end-to-end test synchronization.
 - **npm package:** `create-tamson-app@0.1.0` is packed, installed offline and dry-run against all
   four public default sources without credentials (create-tamson-app `docs/verification.md`).
   The registry still returned HTTP 404 for the name. Publication is pending.
@@ -477,9 +478,48 @@ from `main`).
   the Gradle daemons after the APK build, gives the emulator 4 GB, starts ADB first, allows the
   Maestro driver 120 seconds, pins the emulator serial, and saves device and host diagnostics before
   teardown. The four flows and their assertions are unchanged.
+- **Release-blocking CI failures (2026-12-12):** the push runs of those changes failed three
+  jobs, for unrelated reasons. Each fix is recorded in its repository's `docs/verification.md`.
+  - React Native `android-e2e` (infrastructure): Gradle received HTTP 429 from Maven Central for
+    the Hermes release AAR before the emulator started. The job restored the Gradle cache that
+    the debug builds save under the same key, without release-only artifacts. `6a04ea3` gives
+    the job its own cache key and lets Gradle wait 10 to 80 seconds between attempts on
+    transient repository errors (HTTP 429, 408, 5xx) instead of 1 and 2 seconds.
+  - create-tamson-app `generate (react-native, ubuntu-24.04)` (starter configuration defect):
+    `expo prebuild` failed intermittently while compositing the splash image. The dark splash
+    image was the light image, and `expo-splash-screen` generates both concurrently through one
+    non-atomic image cache. `20d1403` removes the duplicate dark image (dark mode keeps its
+    background colour); the full-stack mobile pin moved to `6a04ea3` (fullstack `79b02af`).
+  - Next.js `e2e (full)` (test synchronization defect): axe reported `document-title` right
+    after a client-side navigation, before the streamed title arrived. `ec10131` asserts the
+    expected title before the two scans that follow a client-side navigation.
 - **Accepted dependency risk:** unchanged from the
   [dependency security update](#dependency-security-update-2026-12-11): React Native `css-what`,
   `minimatch` and `glob`; NestJS `minimatch` under `@swc/cli`; standards `katex`.
 - **Still open:** G-NX1; store release signing with real keys, iOS end-to-end flows and device
-  checks; hosted confirmation of the Android E2E change; the v0.1.0 tags; npm publication;
-  activating the rulesets; the contributor files above.
+  checks; the v0.1.0 tags; npm publication; activating the rulesets; the contributor files above.
+
+### Final hosted CI of the release commits (2026-12-12)
+
+Every job of every workflow passed on the commit to be tagged `v0.1.0`.
+
+| Repository              | Release commit | Push run                                                                                                                                                                                         | Jobs                                                                                                                                      |
+| ----------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `react-native-starter`  | `6a04ea3`      | [ci 48956153757](https://github.com/ufuktamson/react-native-starter/actions/runs/48956153757), [mobile 48956153805](https://github.com/ufuktamson/react-native-starter/actions/runs/48956153805) | checks, native drift, Android debug builds (both profiles); iOS simulator builds (both profiles), Android E2E with all four Maestro flows |
+| `nextjs-starter`        | `ec10131`      | [ci 48956155637](https://github.com/ufuktamson/nextjs-starter/actions/runs/48956155637)                                                                                                          | checks, e2e of both profiles, Docker                                                                                                      |
+| `nestjs-starter`        | `e9e0ddf`      | [ci 48953536432](https://github.com/ufuktamson/nestjs-starter/actions/runs/48953536432)                                                                                                          | checks, tests of both profiles, Docker                                                                                                    |
+| `fullstack-starter`     | `79b02af`      | [ci 48956244272](https://github.com/ufuktamson/fullstack-starter/actions/runs/48956244272)                                                                                                       | checks, composition of the recommended, full and minimal profiles from the pins                                                           |
+| `create-tamson-app`     | `2b5e38e`      | [ci 48953540836](https://github.com/ufuktamson/create-tamson-app/actions/runs/48953540836)                                                                                                       | checks, generation of three starters on Ubuntu and macOS (see below)                                                                      |
+| `engineering-standards` | this record    | push run of this commit                                                                                                                                                                          | validate                                                                                                                                  |
+| `tamson-starter-kits`   | `532d283`      | [pages-build-deployment 48953545239](https://github.com/ufuktamson/tamson-starter-kits/actions/runs/48953545239)                                                                                 | GitHub Pages build and deployment                                                                                                         |
+
+- **Android E2E:** the APK built on a cold cache in 25 minutes 38 seconds. `Launch`, `Deep link to
+settings`, `Settings persist across restart` and `Sign in and sign out against the stub`
+  passed, and the job saved its own Gradle cache key.
+- **CLI generation:** attempt 2 reran only the failed job. `generate (react-native,
+ubuntu-24.04)` checked out React Native `6a04ea3` and passed both profiles. The other five
+  generation jobs passed in attempt 1 against the starter `main` commits of that time: React
+  Native `3d3083e` and Next.js `7aba3a3`. Their initializers, manifests and CI configs are the
+  same as in the release commits.
+- **Records:** the starter repositories' own verification records end at the fix commits. The
+  hosted results above are recorded here only, so that the verified release commits do not move.
