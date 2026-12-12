@@ -455,18 +455,31 @@ from `main`).
 - **npm package:** `create-tamson-app@0.1.0` is packed, installed offline and dry-run against all
   four public default sources without credentials (create-tamson-app `docs/verification.md`).
   The registry still returned HTTP 404 for the name. Publication is pending.
-- **Release tooling and repository settings (checked, not changed):** Semantic Release, the
-  commitlint PR-title job, `CHANGELOG.md`, `CONTRIBUTING.md`, issue and pull request templates
+- **Repository settings (owner-approved, 2026-12-12):** private vulnerability reporting, secret
+  scanning and push protection are enabled in all seven repositories. Each has a "Protect main"
+  ruleset prepared to the [CI/CD and release](docs/standards/ci-cd-and-release.md#branch-protection-phase-5)
+  standard: no deletion or force push, linear history, pull requests with squash merges and
+  resolved threads, and the CI jobs of its `ci` workflow as required checks, with no bypass. The
+  rulesets stay **disabled** until the release is published, so that direct pushes for the
+  release status follow-up remain possible. Template mode is on for the three app starters, off
+  for `fullstack-starter`. Semantic Release, the commitlint PR-title job, `CHANGELOG.md`,
+  `CONTRIBUTING.md`, and issue and pull request templates
   ([open-source release criteria](ROADMAP.md#open-source-release-criteria)) are not implemented.
-  No branch has classic protection. Five repositories have a "Protect main" ruleset (no deletion,
-  no force push, pull requests) that is **disabled**; `fullstack-starter` and
-  `tamson-starter-kits` have none. None requires the `ci` status check, linear history or squash
-  merge as [CI/CD and release](docs/standards/ci-cd-and-release.md#branch-protection-phase-5)
-  specifies. Private vulnerability reporting, secret scanning and push protection are off in all
-  seven repositories. Template mode is on for the three app starters, off for `fullstack-starter`.
+- **npm release workflow:** `create-tamson-app/.github/workflows/release.yml` runs manually on a
+  `v*` tag in the protected `npm` environment (owner approval, tags only). It verifies the tag,
+  runs the CI gates, packs, and stages the tarball with `npm stage publish --access public
+--provenance`. The owner approves the staged version with 2FA. npm supports trusted publishing
+  (OIDC) only for packages that already exist, so `0.1.0` uses a one-day granular token without
+  2FA bypass, stored as an environment secret and revoked afterwards. Later releases use OIDC
+  (create-tamson-app `docs/release.md`).
+- **Android E2E stability:** push attempts 2 and 3 lost the Maestro driver and then the
+  emulator's ADB connection mid-run, while the nightly run passed. React Native `3d3083e` stops
+  the Gradle daemons after the APK build, gives the emulator 4 GB, starts ADB first, allows the
+  Maestro driver 120 seconds, pins the emulator serial, and saves device and host diagnostics before
+  teardown. The four flows and their assertions are unchanged.
 - **Accepted dependency risk:** unchanged from the
   [dependency security update](#dependency-security-update-2026-12-11): React Native `css-what`,
   `minimatch` and `glob`; NestJS `minimatch` under `@swc/cli`; standards `katex`.
 - **Still open:** G-NX1; store release signing with real keys, iOS end-to-end flows and device
-  checks; the flaky Android E2E job; the v0.1.0 tags; npm publication; the repository settings
-  and contributor files above.
+  checks; hosted confirmation of the Android E2E change; the v0.1.0 tags; npm publication;
+  activating the rulesets; the contributor files above.
