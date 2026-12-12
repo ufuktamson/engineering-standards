@@ -6,19 +6,19 @@ Last updated: 2026-12-12
 
 ## Phase overview
 
-| Phase | Scope                                        | Status                                                                                                                                                                 |
-| ----- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                                                         |
-| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds and Maestro flows run in hosted CI (2026-12-12); store release signing and device checks remain open |
-| 2     | Next.js starter                              | **Independent review remediated locally**. ADR-0015 accepted. Release gate G-NX1 open.                                                                                 |
-| 3     | NestJS starter                               | **Independent review remediated**. Hosted CI passed (2026-12-12).                                                                                                      |
-| 4     | Integration and quality                      | **Complete**: clients pass against the real NestJS API; backlog closed. G-NX1 and the native release checks remain release gates                                       |
-| 5     | GitHub public release of the three starters  | **Public, v0.1.0 tags pending**: all seven repositories public with Actions enabled; hosted CI passed (2026-12-12)                                                     |
-| 6     | `create-tamson-app` CLI development          | **Complete**: CLI generates all three starters (minimal, full) on macOS and Linux; every valid module selection checked (B6-1 closed); hosted CI passed                |
-| 7     | npm publication                              | **Release candidate validated**: `private` removed locally; tarball packed, installed and dry-run against public sources; publication pending                          |
-| 8     | Full-stack starter                           | **Complete**: implementation and review remediation complete; hosted composition of three profiles passed; release gates remain open                                   |
-| 9     | Agent platform integration                   | **Cancelled** (owner, 2026-12-11): the kits stay AI-provider, IDE and project-management-tool agnostic                                                                 |
-| 10    | Open-source launch                           | **In progress**. The documentation website is live on GitHub Pages; npm publication and the launch announcement are pending.                                           |
+| Phase | Scope                                        | Status                                                                                                                                                                  |
+| ----- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0     | Engineering standards and independent review | **Complete**: review GO WITH FIXES; all findings closed in documentation; local initial commit                                                                          |
+| 1     | React Native starter                         | **Implemented, independent review GO WITH FIXES**: Android builds and Maestro flows run in hosted CI (2026-12-12); store release signing and device checks remain open  |
+| 2     | Next.js starter                              | **Independent review remediated locally**. ADR-0015 accepted. Release gate G-NX1 open.                                                                                  |
+| 3     | NestJS starter                               | **Independent review remediated**. Hosted CI passed (2026-12-12).                                                                                                       |
+| 4     | Integration and quality                      | **Complete**: clients pass against the real NestJS API; backlog closed. G-NX1 and the native release checks remain release gates                                        |
+| 5     | GitHub public release of the three starters  | **Released v0.1.0** (2026-12-12): all seven repositories public and tagged `v0.1.0`; hosted CI passed on every release commit                                           |
+| 6     | `create-tamson-app` CLI development          | **Complete**: CLI generates all three starters (minimal, full) on macOS and Linux; every valid module selection checked (B6-1 closed); hosted CI passed                 |
+| 7     | npm publication                              | **Published** (2026-12-12): `create-tamson-app@0.1.0` on npm, staged with provenance and approved with the owner's 2FA; trusted publishing deferred to the next release |
+| 8     | Full-stack starter                           | **Complete**: implementation and review remediation complete; hosted composition of three profiles passed; release gates remain open                                    |
+| 9     | Agent platform integration                   | **Cancelled** (owner, 2026-12-11): the kits stay AI-provider, IDE and project-management-tool agnostic                                                                  |
+| 10    | Open-source launch                           | **In progress**. v0.1.0 is released and the website is live; the launch announcement follows the Next.js security release check on 2026-12-15                           |
 
 ## Phase 0 review findings (independent review verdict: GO WITH FIXES)
 
@@ -60,7 +60,7 @@ All findings were closed in documentation. "Runtime verification" lists what onl
 | O1  | **Done**: Prisma 7.10.1 selected ([ADR-0008](docs/adr/0008-prisma-stable-releases-only.md) Phase 3 note)                                                 | Phase 3 start          | Agent, with evidence      |
 | O2  | **Done**: Vitest selected ([ADR-0009](docs/adr/0009-nestjs-12-esm-and-test-runner.md) Phase 3 note)                                                      | Phase 3 start          | Agent, with evidence      |
 | O3  | **Done**: owner retained the tested custom JWT and session module                                                                                        | Phase 3                | Owner decision recorded   |
-| O4  | npm name `create-tamson-app` availability                                                                                                                | Phase 7                | Agent, before publication |
+| O4  | **Done**: `create-tamson-app` published as 0.1.0 (2026-12-12)                                                                                            | Phase 7                | Agent, before publication |
 
 The owner accepted [ADR-0013](docs/adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md)
 and [ADR-0014](docs/adr/0014-react-native-eslint-config-without-eslint-config-expo.md) on 2026-12-10.
@@ -449,30 +449,31 @@ from `main`).
   `0.0.0-development` and the Git tag is the release version. `fullstack-starter` (`0.1.0`) and
   `create-tamson-app` (`0.1.0`) carry their version in `package.json`. The first stable tag in
   every repository is `v0.1.0`, an annotated tag on the release commit listed under
-  [Final hosted CI](#final-hosted-ci-of-the-release-commits-2026-12-12). No tags exist yet. The
+  [Final hosted CI](#final-hosted-ci-of-the-release-commits-2026-12-12). The tags exist since
+  2026-12-12 ([v0.1.0 release](#v010-release-2026-12-12)). The
   full-stack pins are NestJS `2c28ff4`, Next.js `5cf49b0` and React Native `6a04ea3`. The React
   Native pin equals its release commit. The other two are ancestors of their release commits,
   which changed only documentation, workflows and (Next.js) end-to-end test synchronization.
-- **npm package:** `create-tamson-app@0.1.0` is packed, installed offline and dry-run against all
-  four public default sources without credentials (create-tamson-app `docs/verification.md`).
-  The registry still returned HTTP 404 for the name. Publication is pending.
+- **npm package:** [`create-tamson-app@0.1.0`](https://www.npmjs.com/package/create-tamson-app) is published
+  ([v0.1.0 release](#v010-release-2026-12-12)).
 - **Repository settings (owner-approved, 2026-12-12):** private vulnerability reporting, secret
   scanning and push protection are enabled in all seven repositories. Each has a "Protect main"
   ruleset prepared to the [CI/CD and release](docs/standards/ci-cd-and-release.md#branch-protection-phase-5)
   standard: no deletion or force push, linear history, pull requests with squash merges and
   resolved threads, and the CI jobs of its `ci` workflow as required checks, with no bypass. The
-  rulesets stay **disabled** until the release is published, so that direct pushes for the
-  release status follow-up remain possible. Template mode is on for the three app starters, off
+  rulesets stayed **disabled** until the release was published, so that the release status
+  follow-up could be pushed directly; they were activated afterwards
+  ([v0.1.0 release](#v010-release-2026-12-12)). Template mode is on for the three app starters, off
   for `fullstack-starter`. Semantic Release, the commitlint PR-title job, `CHANGELOG.md`,
   `CONTRIBUTING.md`, and issue and pull request templates
   ([open-source release criteria](ROADMAP.md#open-source-release-criteria)) are not implemented.
 - **npm release workflow:** `create-tamson-app/.github/workflows/release.yml` runs manually on a
   `v*` tag in the protected `npm` environment (owner approval, tags only). It verifies the tag,
-  runs the CI gates, packs, and stages the tarball with `npm stage publish --access public
---provenance`. The owner approves the staged version with 2FA. npm supports trusted publishing
-  (OIDC) only for packages that already exist, so `0.1.0` uses a one-day granular token without
-  2FA bypass, stored as an environment secret and revoked afterwards. Later releases use OIDC
-  (create-tamson-app `docs/release.md`).
+  runs the CI gates, packs, and stages the tarball with
+  `npm stage publish --access public --provenance`. The owner approves the staged version with
+  2FA. npm supports trusted publishing (OIDC) only for packages that already exist, so `0.1.0`
+  used a one-day granular token without 2FA bypass, stored as an environment secret and revoked
+  afterwards. Later releases use OIDC (create-tamson-app `docs/release.md`).
 - **Android E2E stability:** push attempts 2 and 3 lost the Maestro driver and then the
   emulator's ADB connection mid-run, while the nightly run passed. React Native `3d3083e` stops
   the Gradle daemons after the APK build, gives the emulator 4 GB, starts ADB first, allows the
@@ -496,8 +497,10 @@ from `main`).
 - **Accepted dependency risk:** unchanged from the
   [dependency security update](#dependency-security-update-2026-12-11): React Native `css-what`,
   `minimatch` and `glob`; NestJS `minimatch` under `@swc/cli`; standards `katex`.
-- **Still open:** G-NX1; store release signing with real keys, iOS end-to-end flows and device
-  checks; the v0.1.0 tags; npm publication; activating the rulesets; the contributor files above.
+- **Still open:** G-NX1 (the Next.js security release, checked on 2026-12-15 before the launch
+  announcement); store release signing with real keys, iOS end-to-end flows and device checks;
+  the npm trusted publisher, before the next release; the contributor files above. The owner
+  accepted these v0.1.0 limitations and the recorded dependency risks on 2026-12-12.
 
 ### Final hosted CI of the release commits (2026-12-12)
 
@@ -510,16 +513,48 @@ Every job of every workflow passed on the commit to be tagged `v0.1.0`.
 | `nestjs-starter`        | `e9e0ddf`      | [ci 48953536432](https://github.com/ufuktamson/nestjs-starter/actions/runs/48953536432)                                                                                                          | checks, tests of both profiles, Docker                                                                                                    |
 | `fullstack-starter`     | `79b02af`      | [ci 48956244272](https://github.com/ufuktamson/fullstack-starter/actions/runs/48956244272)                                                                                                       | checks, composition of the recommended, full and minimal profiles from the pins                                                           |
 | `create-tamson-app`     | `2b5e38e`      | [ci 48953540836](https://github.com/ufuktamson/create-tamson-app/actions/runs/48953540836)                                                                                                       | checks, generation of three starters on Ubuntu and macOS (see below)                                                                      |
-| `engineering-standards` | this record    | push run of this commit                                                                                                                                                                          | validate                                                                                                                                  |
-| `tamson-starter-kits`   | `532d283`      | [pages-build-deployment 48953545239](https://github.com/ufuktamson/tamson-starter-kits/actions/runs/48953545239)                                                                                 | GitHub Pages build and deployment                                                                                                         |
+| `engineering-standards` | `04023be`      | [ci 48960927922](https://github.com/ufuktamson/engineering-standards/actions/runs/48960927922)                                                                                                   | validate                                                                                                                                  |
+| `tamson-starter-kits`   | `56f7ba6`      | [pages-build-deployment 48961076193](https://github.com/ufuktamson/tamson-starter-kits/actions/runs/48961076193)                                                                                 | GitHub Pages build and deployment; updates the full-stack page to the React Native pin `6a04ea3`                                          |
 
-- **Android E2E:** the APK built on a cold cache in 25 minutes 38 seconds. `Launch`, `Deep link to
-settings`, `Settings persist across restart` and `Sign in and sign out against the stub`
-  passed, and the job saved its own Gradle cache key.
-- **CLI generation:** attempt 2 reran only the failed job. `generate (react-native,
-ubuntu-24.04)` checked out React Native `6a04ea3` and passed both profiles. The other five
+- **Android E2E:** the APK built on a cold cache in 25 minutes 38 seconds. The four flows passed
+  (`Launch`, `Deep link to settings`, `Settings persist across restart`, and
+  `Sign in and sign out against the stub`), and the job saved its own Gradle cache key.
+- **CLI generation:** attempt 2 reran only the failed job.
+  `generate (react-native, ubuntu-24.04)` checked out React Native `6a04ea3` and passed both
+  profiles. The other five
   generation jobs passed in attempt 1 against the starter `main` commits of that time: React
   Native `3d3083e` and Next.js `7aba3a3`. Their initializers, manifests and CI configs are the
   same as in the release commits.
-- **Records:** the starter repositories' own verification records end at the fix commits. The
-  hosted results above are recorded here only, so that the verified release commits do not move.
+- **Records:** the release commits' own verification records end at the fixes, so that the
+  verified commits did not move before tagging. The documentation commits after the release add
+  the hosted results to each repository's records.
+
+### v0.1.0 release (2026-12-12)
+
+- **Tags:** annotated `v0.1.0` tags on the release commits above, pushed on 2026-12-12; the website
+  tag is on `56f7ba6`. Tag pushes start no workflows, because every push trigger is limited to
+  `main`.
+- **Default generation:** `create-tamson-app` built and packed from its public `v0.1.0` tag
+  (17 files) ran dry runs of all four starters' minimal configs with no `--ref` or `--source`, an
+  empty home directory, no Git configuration, credential helper or token, and Git prompts
+  disabled. Each resolved `v0.1.0` (React Native `6a04ea3`, Next.js `ec10131`, NestJS `e9e0ddf`,
+  full stack `79b02af` with its three pins) and passed; nothing was created.
+- **npm:** the owner stored a one-day granular token without 2FA bypass in the `npm`
+  environment, ran `release.yml` on `v0.1.0` and approved the environment.
+  [Run 48962366465](https://github.com/ufuktamson/create-tamson-app/actions/runs/48962366465)
+  staged the tarball with provenance, and the owner approved the stage with 2FA.
+  [`create-tamson-app@0.1.0`](https://www.npmjs.com/package/create-tamson-app) has been published since 10:24 UTC: `latest` is `0.1.0`, 17 files, MIT, no
+  dependencies. Its integrity equals the local pack of the tag. The SLSA provenance names
+  `release.yml`, `refs/tags/v0.1.0`, commit `2b5e38e` and a GitHub-hosted runner, and
+  `npm audit signatures` verified the registry signature and the attestation. Staging the new
+  name also created npm's placeholder version `0.0.0-stage`.
+- **Credentials:** the owner deleted `NPM_BOOTSTRAP_TOKEN` from GitHub, revoked it on npm and set
+  publishing access to require 2FA and disallow tokens. The trusted publisher (OIDC) is deferred
+  to the next release, which needs it because tokens are now refused.
+- **Owner checks:** `npm view create-tamson-app version` printed `0.1.0`; installation and the
+  CLI worked from a clean directory, and `npm create tamson-app` opened the interactive menu.
+- **Release status follow-up:** the website, READMEs and records now describe the published
+  release and link the npm package. The documentation commits in the five code repositories
+  carry `[skip ci]`, so they started no workflow; the website and this repository ran their
+  usual Pages build and `validate`. The seven "Protect main" rulesets were then set to
+  `active`.
