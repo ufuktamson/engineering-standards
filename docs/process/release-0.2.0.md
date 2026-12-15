@@ -1,6 +1,6 @@
 # v0.2.0 release candidate
 
-Status is local preparation only. Publication requires approval and closure of G-NX1. On 2026-12-15 the [upstream announcement](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026) still preceded a verified patch. The [stable channel](https://registry.npmjs.org/next/latest) and [GitHub release](https://github.com/vercel/next.js/releases/latest) show 16.5.2. The candidate passed local browser and Docker checks. Check the official December patch ranges before clearance.
+Status is local preparation only. Publication requires approval and closure of G-NX1. On 2026-12-15 the [upstream announcement](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026) still preceded a verified patch. The candidate uses [Next.js 16.5.2 from npm](https://registry.npmjs.org/next/16.5.2). The candidate passed local browser and Docker checks. Check the official December patch ranges before clearance.
 
 ## GitHub release notes
 
