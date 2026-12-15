@@ -13,17 +13,18 @@ Each topic has exactly one owning document. Link to the owner instead of restati
 
 ## Standards
 
-| Document                                                                     | Owns                                                                        |
-| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| [engineering-conventions.md](standards/engineering-conventions.md)           | TypeScript, naming, code organization, Git conventions                      |
-| [dependency-policy.md](standards/dependency-policy.md)                       | Dependency selection, stable-only rule, upgrades, Renovate, advisories      |
-| [security.md](standards/security.md)                                         | Secrets, token policy, mobile, web and API security, supply chain           |
-| [environment-configuration.md](standards/environment-configuration.md)       | Environment variables, validation, Expo static access                       |
-| [logging-and-error-handling.md](standards/logging-and-error-handling.md)     | Error model, Problem Details envelope, logging, observability               |
-| [testing.md](standards/testing.md)                                           | Test levels, test integrity rules, coverage                                 |
-| [ci-cd-and-release.md](standards/ci-cd-and-release.md)                       | Quality gates, workflows, mobile versioning                                 |
-| [api-contracts.md](standards/api-contracts.md)                               | REST conventions, OpenAPI, the reference auth API and its concurrency rules |
-| [repository-and-documentation.md](standards/repository-and-documentation.md) | Required files per repository, documentation rules                          |
+| Document                                                                     | Owns                                                                             |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [developer-experience.md](standards/developer-experience.md)                 | First run, feature discovery, progressive disclosure and release synchronization |
+| [engineering-conventions.md](standards/engineering-conventions.md)           | TypeScript, naming, code organization, Git conventions                           |
+| [dependency-policy.md](standards/dependency-policy.md)                       | Dependency selection, stable-only rule, upgrades, Renovate, advisories           |
+| [security.md](standards/security.md)                                         | Secrets, token policy, mobile, web and API security, supply chain                |
+| [environment-configuration.md](standards/environment-configuration.md)       | Environment variables, validation, Expo static access                            |
+| [logging-and-error-handling.md](standards/logging-and-error-handling.md)     | Error model, Problem Details envelope, logging, observability                    |
+| [testing.md](standards/testing.md)                                           | Test levels, test integrity rules, coverage                                      |
+| [ci-cd-and-release.md](standards/ci-cd-and-release.md)                       | Quality gates, workflows, mobile versioning                                      |
+| [api-contracts.md](standards/api-contracts.md)                               | REST conventions, OpenAPI, the reference auth API and its concurrency rules      |
+| [repository-and-documentation.md](standards/repository-and-documentation.md) | Required files per repository, documentation rules                               |
 
 ## Process
 

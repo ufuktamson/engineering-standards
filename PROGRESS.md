@@ -2,7 +2,9 @@
 
 Persistent status tracker for Tamson Starter Kits. Update it whenever an item is completed, blocked or deferred. Plan and exit criteria: [ROADMAP.md](ROADMAP.md).
 
-Last updated: 2026-12-12
+Last updated: 2026-12-15
+
+The [developer experience standard](docs/standards/developer-experience.md) applies to all seven repositories. The [v0.2.0 release](docs/process/release-0.2.0.md) is in preparation. G-NX1 closed on 2026-12-16.
 
 ## Phase overview
 
