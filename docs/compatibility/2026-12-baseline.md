@@ -156,7 +156,7 @@ Full lockfile evidence and risk discussion are recorded in `react-native-starter
 | @testing-library/react             | 16.3.3        | peer `react ^18 \|\| ^19`, `@testing-library/dom ^10`                 | V-npm    |
 | @playwright/test                   | 1.65.2        | engines `node >=20`                                                   | V-npm    |
 
-Official notes (V-doc): [Next.js 16.5](https://nextjs.org/blog/next-16-5) (2026-12-02). A security release for the 16.5.x line is announced for 2026-12-15 ([announcement](https://nextjs.org/blog/upcoming-nextjs-security-release-december-2026)); The candidate now uses [16.5.2](https://github.com/vercel/next.js/releases/tag/v16.5.2) and the matching ESLint plugin. The production build, 60 Playwright cases, Docker health and six security headers passed. G-NX1 blocks publication and deployment pending [official confirmation](https://github.com/vercel/next.js/security/advisories) of coverage for the announced vulnerabilities.
+The [official December release](https://nextjs.org/blog/december-2026-security-release) names 16.5.2 as the patched Active LTS version. The candidate locks 16.5.2 and the matching ESLint plugin. Its production build, 60 Playwright cases, Docker health and six security header checks passed.
 
 Final review (2026-12-10, V-npm): `eslint-config-next@16.5.1` accepts ESLint 10 at its own peer
 boundary, but depends on `eslint-plugin-react@^7.37.0` and `eslint-plugin-import@^2.32.0`.
@@ -188,7 +188,7 @@ Evidence: `nextjs-starter` `docs/verification.md` (commit `8988f3f`, local only)
   @opentelemetry/exporter-trace-otlp-http 0.302.0, eslint 10.16.0, typescript-eslint 8.75.0,
   @next/eslint-plugin-next 16.5.1, eslint-plugin-react-hooks 7.1.1, knip 6.55.0, jsdom 31.1.0,
   @axe-core/playwright 4.14.1 (MPL-2.0, test-only, not distributed).
-- **G-NX1 on 2026-12-15.** The npm registry lists 16.5.2. The upstream advisory list still shows November disclosures. Verify December patch ranges before release.
+- **G-NX1 closed on 2026-12-16.** All eight advisories list 16.5.2 as the patched 16.x version: [GHSA-4f2j-f7g9-g3gf](https://github.com/vercel/next.js/security/advisories/GHSA-4f2j-f7g9-g3gf), [GHSA-rq6j-fh97-5944](https://github.com/vercel/next.js/security/advisories/GHSA-rq6j-fh97-5944), [GHSA-88fg-wmqf-r2vf](https://github.com/vercel/next.js/security/advisories/GHSA-88fg-wmqf-r2vf), [GHSA-v7pf-f7p7-pj9g](https://github.com/vercel/next.js/security/advisories/GHSA-v7pf-f7p7-pj9g), [GHSA-8887-pcm3-cj28](https://github.com/vercel/next.js/security/advisories/GHSA-8887-pcm3-cj28), [GHSA-7v27-pfr2-q832](https://github.com/vercel/next.js/security/advisories/GHSA-7v27-pfr2-q832), [GHSA-v3w4-h9c5-whmh](https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh), [GHSA-ccxq-p9j9-rxm5](https://github.com/vercel/next.js/security/advisories/GHSA-ccxq-p9j9-rxm5).
 
 ## NestJS starter
 
@@ -247,7 +247,7 @@ Evidence: `nestjs-starter` `docs/verification.md` (local only).
 
 | Item                     | Result                                                                                                                                                                                                                                           | Source         |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------- |
-| `next` (G-NX1)           | 16.5.2 installed. December advisory confirmation pending                                                                                                                                                                                         | V-npm          |
+| `next` (G-NX1)           | Closed. 16.5.2 covers all eight December Next.js advisories                                                                                                                                                                                      | V-doc, V-npm   |
 | TypeScript               | All three starters now declare `~6.0.3`, as [ADR-0004](../adr/0004-typescript-6-0-until-ecosystem-supports-7.md) requires; 6.0.3 is installed                                                                                                    | V-npm, V-local |
 | Contract type generators | `openapi-typescript` 7.13.0 (`typescript ^5.x`), `@hey-api/openapi-ts` 0.99.0, `orval` 8.52.0: none adopted ([ADR-0013 note](../adr/0013-hand-written-contract-types-until-openapi-typescript-supports-typescript-6.md#phase-4-note-2026-12-11)) | V-npm          |
 | Integration runtime      | Docker 29.8.2, PostgreSQL 18.7, Redis 8.8.6, Chrome; NestJS runtime image 713.0 MB (was 1,047.7 MB)                                                                                                                                              | V-local        |
